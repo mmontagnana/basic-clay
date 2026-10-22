@@ -6,10 +6,14 @@
 	"publisher": "marcom",
 	"private": true,
 	"license": "MIT",
+	"repository": {
+		"type": "git",
+		"url": "https://github.com/mmontagnana/basic-theme.git"
+	},
 	"scripts": {
 		"build:v2": "node tools/make-v2.js",
 		"check": "node tools/check.js",
-		"package": "npm run check && npx @vscode/vsce package --allow-missing-repository"
+		"package": "npm run check && npx @vscode/vsce package"
 	},
 	"engines": {
 		"vscode": "^1.100.0"
