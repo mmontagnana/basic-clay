@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.2.2
+
+- Extension icon: a light/dark circle on the clay accent (original artwork, source in `media/icon.svg`).
+
 ## 0.2.1
 
 - Dark V2: side bar and chrome darkened to `#0b0b0b` (the deepest v2 level) so they stand apart from the editor (contrast 1.03 → 1.08).

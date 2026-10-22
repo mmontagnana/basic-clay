@@ -40,6 +40,7 @@ The V2 themes are generated from the V1 themes: palette colors are mapped one to
 
 - `themes/claude-{light,dark}-{v1,v2}.json`: the themes. Keys that are not listed fall back to the VS Code defaults, which are often derived from the colors that are set. Thanks to the `$schema` at the top of each file, VS Code autocompletes and documents every available color key while you edit.
 - `package.json`: the extension manifest.
+- `media/icon.svg`: source of the extension icon; `media/icon.png` (128×128) is what the manifest uses.
 - `tools/`: maintenance scripts (Node.js, no dependencies), excluded from the packaged extension.
 
 ## Editing the themes
@@ -70,7 +71,7 @@ Press <kbd>F5</kbd> (launch configuration *Run theme*): an *Extension Developmen
 
 ```sh
 npm run package   # runs the checks, then builds the .vsix
-code --install-extension basic-theme-0.2.1.vsix
+code --install-extension basic-theme-0.2.2.vsix
 ```
 
 After each change, bump `version` in `package.json`, run both commands again and reload the window (*Developer: Reload Window*).

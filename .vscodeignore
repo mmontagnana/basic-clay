@@ -3,3 +3,4 @@
 *.vsix
 check-*.json
 tools/**
+media/*.svg
