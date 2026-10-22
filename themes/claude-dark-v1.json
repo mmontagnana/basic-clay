@@ -138,7 +138,7 @@
 		"editorCodeLens.foreground": "#9c9a92",
 		"editorCommentsWidget.rangeActiveBackground": "#ad624746",
 		"editorCommentsWidget.rangeBackground": "#ad624726",
-		"editorCursor.foreground": "#d97757",
+		"editorCursor.foreground": "#ffe500",
 		"editorError.foreground": "#f48771",
 		"editorGroup.border": "#faf9f517",
 		"editorGroup.dropBackground": "#d9775733",

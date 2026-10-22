@@ -5,12 +5,12 @@ Four VS Code color themes built from the default **Light 2026** and **Dark 2026*
 - **Claude Light V1** and **Claude Dark V1** use the "classic" claude.ai palette: ivory backgrounds and warm grays in the light theme, warm dark grays in the dark theme.
 - **Claude Light V2** and **Claude Dark V2** use the current claude.ai palette (v2), which is more neutral: barely warm off-whites in the light theme, near-black grays in the dark theme.
 
-All four share the clay accent (`#c6613f` / `#d97757`), also used for the cursor and the active line number, and the `claude-chat-light` / `claude-chat-dark` syntax themes that claude.ai uses for code blocks, plus extra rules for Markdown, diffs and log files.
+All four share the clay accent (`#c6613f` / `#d97757`), also used for the active line number (and for the cursor in the light themes; the dark themes use a warm yellow `#ffe500` cursor, the one hue the syntax colors never use), and the `claude-chat-light` / `claude-chat-dark` syntax themes that claude.ai uses for code blocks, plus extra rules for Markdown, diffs and log files.
 
 | Surface | Light V1 | Light V2 | Dark V1 | Dark V2 |
 | --- | --- | --- | --- | --- |
 | Editor | `#faf9f5` | `#fcfcfb` | `#262624` | `#151515` |
-| Side bar, title bar, status bar, panels | `#f5f4ed` | `#f9f9f7` | `#1f1e1d` | `#111111` |
+| Side bar, title bar, status bar, panels | `#f5f4ed` | `#f9f9f7` | `#1f1e1d` | `#0b0b0b` |
 | Menus, inputs, floating widgets | `#ffffff` | `#ffffff` | `#30302e` | `#20201f` |
 | Text | `#141413` | `#0b0b0b` | `#dedcd1` | `#e1e0d9` |
 | Secondary text | `#73726c` | `#7b7974` | `#9c9a92` | `#97958d` |
@@ -70,7 +70,7 @@ Press <kbd>F5</kbd> (launch configuration *Run theme*): an *Extension Developmen
 
 ```sh
 npm run package   # runs the checks, then builds the .vsix
-code --install-extension basic-theme-0.2.0.vsix
+code --install-extension basic-theme-0.2.1.vsix
 ```
 
 After each change, bump `version` in `package.json`, run both commands again and reload the window (*Developer: Reload Window*).

@@ -2,7 +2,7 @@
 	"name": "basic-theme",
 	"displayName": "Basic Theme",
 	"description": "Light 2026 and Dark 2026 recolored with the palettes of Claude (classic V1 and current V2).",
-	"version": "0.2.0",
+	"version": "0.2.1",
 	"publisher": "marcom",
 	"private": true,
 	"license": "MIT",

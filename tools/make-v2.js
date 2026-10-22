@@ -31,21 +31,24 @@ const PALETTES = {
 	},
 	dark: {
 		exact: {
-			"#262624": "#151515", "#1f1e1d": "#111111", "#30302e": "#20201f", "#141413": "#0d0d0d",
+			"#262624": "#151515", "#1f1e1d": "#0b0b0b", "#30302e": "#20201f", "#141413": "#080808",
 			"#faf9f5": "#f0efec", "#dedcd1": "#e1e0d9", "#c2c0b6": "#c3c2b7", "#9c9a92": "#97958d", "#7b7974": "#7b7974",
 			"#2c84db": "#5598e7", "#74abe2": "#9ec5f4",
 			"#dd5353": "#e66767", "#fe8181": "#f4abab", "#f48771": "#ec7e7e", "#b53333": "#d03b3b",
 			"#65bb30": "#0ca30c", "#8fd65a": "#91d68b", "#9b87f5": "#9085e9",
 		},
-		chrome: ["#1f1e1d", "#111111"],
+		chrome: ["#1f1e1d", "#0b0b0b"],
 	},
 };
 
-// Grays that are drawn on something other than the side bar keep their contrast against that background.
-const REFERENCE_BACKGROUND = {
-	"input.placeholderForeground": "input.background",
-	"agentsChatInput.placeholderForeground": "agentsChatInput.background",
-};
+// The surface each color is drawn on, by key: grays keep their contrast against it.
+// Keys that match no rule are drawn on the side bar / chrome.
+const SURFACES = [
+	[/placeholderForeground$/, key => key.startsWith("agentsChatInput.") ? "agentsChatInput.background" : "input.background"],
+	[/^(editorWidget|editorHoverWidget|editorSuggestWidget|menu|quickInput|quickInputList|quickInputTitle|notifications?|notificationCenter|notificationToast|dropdown|input|inputOption|keybindingLabel|debugToolBar|editorStickyScrollHover)\./, () => "editorWidget.background"],
+	[/^(editor|editorGutter|editorIndentGuide|editorLineNumber|editorWhitespace|editorRuler|editorBracketMatch|editorBracketPairGuide|editorCodeLens|editorInlayHint|editorLink|editorUnnecessaryCode|editorGroup|editorStickyScroll|diffEditor|multiDiffEditor|minimap|minimapSlider|scrollbarSlider|breadcrumb|tab)\./, () => "editor.background"],
+];
+const surfaceOf = key => (SURFACES.find(([re]) => re.test(key)) || [, () => null])[1](key);
 
 // Saturation of the v2 gray scale (--cds-hsl-gray-*) as a function of lightness, both in %.
 const V2_GRAY_SATURATION = [[0, 0], [8.3, 0], [11.6, 1.7], [21.4, 2.75], [46.9, 2.9], [57.3, 4.6], [74.1, 9.1], [86.7, 11.8], [93.3, 11.8], [97.3, 14.3], [100, 14]];
@@ -79,7 +82,8 @@ function convertColor(value, palette, reference = palette.chrome) {
 function generate(v1) {
 	const palette = PALETTES[v1.type];
 	const referenceFor = key => {
-		const background = v1.colors[REFERENCE_BACKGROUND[key]];
+		const surface = surfaceOf(key);
+		const background = surface && surface !== key ? v1.colors[surface] : null;
 		return background ? [background, convertColor(background, palette)] : palette.chrome;
 	};
 	const colors = Object.fromEntries(Object.entries(v1.colors).map(([k, v]) => [k, convertColor(v, palette, referenceFor(k))]));

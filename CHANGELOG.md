@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.2.1
+
+- Dark V2: side bar and chrome darkened to `#0b0b0b` (the deepest v2 level) so they stand apart from the editor (contrast 1.03 → 1.08).
+- V2 generator: each gray keeps its contrast against the surface it is drawn on (editor, floating widget or side bar), not always against the side bar.
+- Dark themes: cursor changed from clay to warm yellow `#ffe500`, which stays visible inside clay selections (contrast 2.4 → 5.9).
+
 ## 0.2.0
 
 - `tools/`: `npm run build:v2` regenerates the V2 themes, `npm run check` validates JSON, manifest, transparency-required colors, contrast and V1/V2 sync; `npm run package` checks before packaging.
