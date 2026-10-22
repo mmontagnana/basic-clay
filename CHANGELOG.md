@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.2.3
+
+- `.env` files: keys and `${VAR}` interpolations use the shell-variable orange (`#b34a00` light, `#fbad60` dark), like the default themes color them.
+
 ## 0.2.2
 
 - Extension icon: a light/dark circle on the clay accent (original artwork, source in `media/icon.svg`).

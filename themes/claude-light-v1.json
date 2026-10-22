@@ -591,6 +591,15 @@
 		},
 		{
 			"scope": [
+				"variable.key.dotenv",
+				"variable.interpolation.dotenv"
+			],
+			"settings": {
+				"foreground": "#b34a00"
+			}
+		},
+		{
+			"scope": [
 				"entity.name.type",
 				"entity.name.class",
 				"entity.other.inherited-class",

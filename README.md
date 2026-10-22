@@ -5,7 +5,7 @@ Four VS Code color themes built from the default **Light 2026** and **Dark 2026*
 - **Claude Light V1** and **Claude Dark V1** use the "classic" claude.ai palette: ivory backgrounds and warm grays in the light theme, warm dark grays in the dark theme.
 - **Claude Light V2** and **Claude Dark V2** use the current claude.ai palette (v2), which is more neutral: barely warm off-whites in the light theme, near-black grays in the dark theme.
 
-All four share the clay accent (`#c6613f` / `#d97757`), also used for the active line number (and for the cursor in the light themes; the dark themes use a warm yellow `#ffe500` cursor, the one hue the syntax colors never use), and the `claude-chat-light` / `claude-chat-dark` syntax themes that claude.ai uses for code blocks, plus extra rules for Markdown, diffs and log files.
+All four share the clay accent (`#c6613f` / `#d97757`), also used for the active line number (and for the cursor in the light themes; the dark themes use a warm yellow `#ffe500` cursor, the one hue the syntax colors never use), and the `claude-chat-light` / `claude-chat-dark` syntax themes that claude.ai uses for code blocks, plus extra rules for Markdown, diffs, log files and `.env` keys.
 
 | Surface | Light V1 | Light V2 | Dark V1 | Dark V2 |
 | --- | --- | --- | --- | --- |
@@ -71,7 +71,7 @@ Press <kbd>F5</kbd> (launch configuration *Run theme*): an *Extension Developmen
 
 ```sh
 npm run package   # runs the checks, then builds the .vsix
-code --install-extension basic-theme-0.2.2.vsix
+code --install-extension basic-theme-0.2.3.vsix
 ```
 
 After each change, bump `version` in `package.json`, run both commands again and reload the window (*Developer: Reload Window*).
