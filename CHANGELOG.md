@@ -1,0 +1,19 @@
+# Changelog
+
+## 0.2.0
+
+- `tools/`: `npm run build:v2` regenerates the V2 themes, `npm run check` validates JSON, manifest, transparency-required colors, contrast and V1/V2 sync; `npm run package` checks before packaging.
+- Fixed the "must be transparent" warnings on `chat.linesAddedForeground` / `chat.linesRemovedForeground`.
+- New **Claude Light V2** and **Claude Dark V2** themes with the current (v2) claude.ai palette, generated from the V1 themes.
+- Light V1: borders, separators and hover grays recomputed to keep the contrast they had in Light 2026 against the darker ivory chrome (they had become nearly invisible).
+- Themes renamed to **Claude Light V1** and **Claude Dark V1** (files `themes/claude-*-v1.json`).
+- UI recolored with the classic claude.ai palette (light and dark).
+- Syntax colors replaced with claude.ai's `claude-chat-light` / `claude-chat-dark` themes.
+- Explicit colors for the terminal, bracket pairs, modified tabs, errors/info, symbol icons and a few surfaces previously left to the VS Code defaults.
+- Cursor and active line number now use the clay accent (`#c6613f` light, `#d97757` dark) instead of red/yellow.
+- Removed the commented-out default colors from the theme files.
+- Set 27 derived colors per theme that were still cold or neutral (toolbar hover, keybinding labels, overview ruler, chat, diff, snippets).
+
+## 0.1.0
+
+- First version: Basic Dark and Basic Light, derived from Dark 2026 and Light 2026.

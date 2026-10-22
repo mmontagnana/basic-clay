@@ -1,0 +1,99 @@
+// Generates the V2 themes (current claude.ai "v2" palette) from the V1 themes (classic palette).
+//
+// - Palette colors (surfaces, text, status colors) are mapped one to one.
+// - Every other gray is recomputed so that it keeps the WCAG contrast ratio it has in V1
+//   against the side bar (or against the background listed in REFERENCE_BACKGROUND),
+//   then tinted like the v2 gray scale (hue 50, very low saturation).
+// - Everything else (clay accent, syntax colors, warnings...) is kept as is.
+//
+// Usage: node tools/make-v2.js   (rewrites themes/claude-{light,dark}-v2.json)
+
+const fs = require("fs");
+const path = require("path");
+const { rgbOf, alphaSuffix, toHsl, fromHsl, luminance, interpolate } = require("./lib/color");
+
+const THEMES_DIR = path.join(__dirname, "..", "themes");
+const PAIRS = [
+	["claude-light-v1.json", "claude-light-v2.json"],
+	["claude-dark-v1.json", "claude-dark-v2.json"],
+];
+
+const PALETTES = {
+	light: {
+		exact: {
+			"#faf9f5": "#fcfcfb", "#f5f4ed": "#f9f9f7", "#f0eee6": "#f0efec", "#e8e6dc": "#e7e6e1",
+			"#141413": "#0b0b0b", "#3d3d3a": "#383835", "#73726c": "#7b7974", "#1f1e1d": "#0b0b0b",
+			"#2c84db": "#256abf", "#1b67b2": "#184f95",
+			"#b53333": "#d03b3b", "#2f7613": "#009300", "#5645a1": "#7161e0",
+		},
+		// side bar background: the reference for the contrast of every other gray
+		chrome: ["#f5f4ed", "#f9f9f7"],
+	},
+	dark: {
+		exact: {
+			"#262624": "#151515", "#1f1e1d": "#111111", "#30302e": "#20201f", "#141413": "#0d0d0d",
+			"#faf9f5": "#f0efec", "#dedcd1": "#e1e0d9", "#c2c0b6": "#c3c2b7", "#9c9a92": "#97958d", "#7b7974": "#7b7974",
+			"#2c84db": "#5598e7", "#74abe2": "#9ec5f4",
+			"#dd5353": "#e66767", "#fe8181": "#f4abab", "#f48771": "#ec7e7e", "#b53333": "#d03b3b",
+			"#65bb30": "#0ca30c", "#8fd65a": "#91d68b", "#9b87f5": "#9085e9",
+		},
+		chrome: ["#1f1e1d", "#111111"],
+	},
+};
+
+// Grays that are drawn on something other than the side bar keep their contrast against that background.
+const REFERENCE_BACKGROUND = {
+	"input.placeholderForeground": "input.background",
+	"agentsChatInput.placeholderForeground": "agentsChatInput.background",
+};
+
+// Saturation of the v2 gray scale (--cds-hsl-gray-*) as a function of lightness, both in %.
+const V2_GRAY_SATURATION = [[0, 0], [8.3, 0], [11.6, 1.7], [21.4, 2.75], [46.9, 2.9], [57.3, 4.6], [74.1, 9.1], [86.7, 11.8], [93.3, 11.8], [97.3, 14.3], [100, 14]];
+const v2Gray = l => fromHsl(50, interpolate(V2_GRAY_SATURATION, l), l);
+
+// v2 gray with the given luminance (binary search on lightness)
+function v2GrayWithLuminance(y) {
+	let lo = 0, hi = 100;
+	for (let i = 0; i < 40; i++) {
+		const mid = (lo + hi) / 2;
+		if (luminance(v2Gray(mid)) < y) lo = mid; else hi = mid;
+	}
+	return v2Gray((lo + hi) / 2);
+}
+
+const isGray = hex => {
+	const { h, s } = toHsl(hex);
+	return s < 6 || (s < 40 && h >= 25 && h <= 75);
+};
+
+function convertColor(value, palette, reference = palette.chrome) {
+	const rgb = rgbOf(value), alpha = alphaSuffix(value);
+	if (palette.exact[rgb]) return palette.exact[rgb] + alpha;
+	if (rgb === "#ffffff" || rgb === "#000000" || !isGray(rgb)) return value.toLowerCase();
+	const [v1Reference, v2Reference] = reference.map(luminance);
+	const target = ((v2Reference + 0.05) * (luminance(rgb) + 0.05)) / (v1Reference + 0.05) - 0.05;
+	return v2GrayWithLuminance(Math.max(0, Math.min(1, target))) + alpha;
+}
+
+// Returns the V2 theme object for a V1 theme object.
+function generate(v1) {
+	const palette = PALETTES[v1.type];
+	const referenceFor = key => {
+		const background = v1.colors[REFERENCE_BACKGROUND[key]];
+		return background ? [background, convertColor(background, palette)] : palette.chrome;
+	};
+	const colors = Object.fromEntries(Object.entries(v1.colors).map(([k, v]) => [k, convertColor(v, palette, referenceFor(k))]));
+	return { ...v1, name: v1.name.replace(/V1$/, "V2"), colors };
+}
+
+const serialize = theme => JSON.stringify(theme, null, "\t") + "\n";
+
+if (require.main === module) {
+	for (const [from, to] of PAIRS) {
+		const v1 = JSON.parse(fs.readFileSync(path.join(THEMES_DIR, from), "utf8"));
+		fs.writeFileSync(path.join(THEMES_DIR, to), serialize(generate(v1)));
+		console.log(`${from} -> ${to}`);
+	}
+}
+
+module.exports = { PAIRS, THEMES_DIR, generate, serialize };

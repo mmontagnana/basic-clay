@@ -1,0 +1,48 @@
+{
+	"name": "basic-theme",
+	"displayName": "Basic Theme",
+	"description": "Light 2026 and Dark 2026 recolored with the palettes of Claude (classic V1 and current V2).",
+	"version": "0.2.0",
+	"publisher": "marcom",
+	"private": true,
+	"license": "MIT",
+	"scripts": {
+		"build:v2": "node tools/make-v2.js",
+		"check": "node tools/check.js",
+		"package": "npm run check && npx @vscode/vsce package --allow-missing-repository"
+	},
+	"engines": {
+		"vscode": "^1.100.0"
+	},
+	"categories": [
+		"Themes"
+	],
+	"contributes": {
+		"themes": [
+			{
+				"id": "Claude Light V1",
+				"label": "Claude Light V1",
+				"uiTheme": "vs",
+				"path": "./themes/claude-light-v1.json"
+			},
+			{
+				"id": "Claude Dark V1",
+				"label": "Claude Dark V1",
+				"uiTheme": "vs-dark",
+				"path": "./themes/claude-dark-v1.json"
+			},
+			{
+				"id": "Claude Light V2",
+				"label": "Claude Light V2",
+				"uiTheme": "vs",
+				"path": "./themes/claude-light-v2.json"
+			},
+			{
+				"id": "Claude Dark V2",
+				"label": "Claude Dark V2",
+				"uiTheme": "vs-dark",
+				"path": "./themes/claude-dark-v2.json"
+			}
+		]
+	}
+}
