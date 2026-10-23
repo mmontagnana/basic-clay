@@ -5,7 +5,7 @@ Four VS Code color themes built from the default **Light 2026** and **Dark 2026*
 - **Claude Light V1** and **Claude Dark V1** use the "classic" claude.ai palette: ivory backgrounds and warm grays in the light theme, warm dark grays in the dark theme.
 - **Claude Light V2** and **Claude Dark V2** use the current claude.ai palette (v2), which is more neutral: barely warm off-whites in the light theme, near-black grays in the dark theme.
 
-All four share the clay accent (`#c6613f` / `#d97757`), also used for the active line number (and for the cursor in the light themes; the dark themes use a warm yellow `#ffe500` cursor, the one hue the syntax colors never use), and the `claude-chat-light` / `claude-chat-dark` syntax themes that claude.ai uses for code blocks, plus extra rules for Markdown, diffs, log files and `.env` keys.
+All four share the clay accent (`#c6613f` / `#d97757`), also used for the active line number (and for the cursor in the light themes; the dark themes use a warm yellow `#ffe500` cursor, the one hue the syntax colors never use), and the `claude-chat-light` / `claude-chat-dark` syntax themes that claude.ai uses for code blocks, plus extra rules for Markdown, diffs, log files, `.env` keys, CSS values and variables, INI sections, SQL names and constants.
 
 | Surface | Light V1 | Light V2 | Dark V1 | Dark V2 |
 | --- | --- | --- | --- | --- |
@@ -59,6 +59,14 @@ npm run check      # validates all four themes
 - text, borders or syntax colors fall below a minimum contrast ratio;
 - a V2 theme is out of sync with its V1 theme.
 
+To compare the syntax colors with VS Code's Light/Dark 2026, token by token:
+
+```sh
+npm run audit      # node tools/audit-syntax.js [--all]
+```
+
+It tokenizes the files in `tools/audit-samples/` with VS Code's own TextMate engine and grammars (extracted from the installed app, macOS path) and lists the tokens that the default themes color but the Claude themes leave as plain text. Cases left uncolored on purpose are listed in `ACCEPTED` in the script; anything else makes it fail. Run it after VS Code updates, or add a sample file to cover a new language.
+
 The list of colors that must be transparent is in `tools/needs-transparency.json`. After a VS Code update, refresh it from the installed app with `node tools/check.js --update-transparency-list`.
 
 Theme files must keep the `.json` extension: VS Code parses any other extension (including `.jsonc`) as a TextMate XML theme. Comments and trailing commas are allowed anyway.
@@ -71,7 +79,7 @@ Press <kbd>F5</kbd> (launch configuration *Run theme*): an *Extension Developmen
 
 ```sh
 npm run package   # runs the checks, then builds the .vsix
-code --install-extension basic-theme-0.2.3.vsix
+code --install-extension basic-theme-0.2.4.vsix
 ```
 
 After each change, bump `version` in `package.json`, run both commands again and reload the window (*Developer: Reload Window*).

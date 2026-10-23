@@ -2,7 +2,7 @@
 	"name": "basic-theme",
 	"displayName": "Basic Theme",
 	"description": "Light 2026 and Dark 2026 recolored with the palettes of Claude (classic V1 and current V2).",
-	"version": "0.2.3",
+	"version": "0.2.4",
 	"publisher": "marcom",
 	"icon": "media/icon.png",
 	"private": true,
@@ -14,6 +14,7 @@
 	"scripts": {
 		"build:v2": "node tools/make-v2.js",
 		"check": "node tools/check.js",
+		"audit": "node tools/audit-syntax.js",
 		"package": "npm run check && npx @vscode/vsce package"
 	},
 	"engines": {

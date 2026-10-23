@@ -1,0 +1,7 @@
+---
+name: basic-theme
+version: 1.0
+enabled: true
+items:
+  - key: &anchor value
+    ref: *anchor

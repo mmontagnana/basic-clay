@@ -1,5 +1,19 @@
 # Changelog
 
+## 0.2.4
+
+Compared token by token with Light/Dark 2026 (VS Code's own TextMate engine, 16 sample languages) and colored the cases the Claude syntax left as plain text:
+
+- CSS: property values, color and font names, media types, hex colors and keyframe offsets use the constant color (teal).
+- CSS custom properties, SCSS and Less variables use the variable orange.
+- INI/properties section titles are blue and bold, like Markdown headings.
+- Python UPPER_CASE constants, enum members and Markdown reference-link labels use the constant color.
+- SQL table, column, database and alias names use the constant color.
+
+TypeScript `const` declarations and class fields stay uncolored on purpose: the Claude syntax does not color variables.
+
+- `npm run audit` (`tools/audit-syntax.js`) repeats this comparison; it fails on any new difference not listed as accepted.
+
 ## 0.2.3
 
 - `.env` files: keys and `${VAR}` interpolations use the shell-variable orange (`#b34a00` light, `#fbad60` dark), like the default themes color them.

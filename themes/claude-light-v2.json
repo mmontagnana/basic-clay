@@ -600,6 +600,58 @@
 		},
 		{
 			"scope": [
+				"support.constant.property-value",
+				"support.constant.color",
+				"support.constant.font-name",
+				"support.constant.media",
+				"constant.other.color.rgb-value",
+				"entity.other.keyframe-offset"
+			],
+			"settings": {
+				"foreground": "#008080"
+			}
+		},
+		{
+			"scope": [
+				"variable.css",
+				"variable.argument.css",
+				"variable.scss",
+				"variable.other.less"
+			],
+			"settings": {
+				"foreground": "#b34a00"
+			}
+		},
+		{
+			"scope": [
+				"entity.name.section.group-title.ini"
+			],
+			"settings": {
+				"foreground": "#0051c2",
+				"fontStyle": "bold"
+			}
+		},
+		{
+			"scope": [
+				"constant.other.caps",
+				"variable.other.enummember",
+				"constant.other.reference.link"
+			],
+			"settings": {
+				"foreground": "#008080"
+			}
+		},
+		{
+			"scope": [
+				"constant.other.table-name.sql",
+				"constant.other.database-name.sql"
+			],
+			"settings": {
+				"foreground": "#008080"
+			}
+		},
+		{
+			"scope": [
 				"entity.name.type",
 				"entity.name.class",
 				"entity.other.inherited-class",

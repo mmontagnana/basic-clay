@@ -1,0 +1,6 @@
+:root { --main-color: #c6613f; }
+@media screen and (max-width: 600px) {
+  .card > a:hover::after { display: flex; color: rebeccapurple; font-family: Helvetica, sans-serif; }
+}
+@keyframes spin { 50% { transform: rotate(180deg); } }
+.btn { background: var(--main-color); margin: 0 auto !important; }
