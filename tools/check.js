@@ -12,10 +12,10 @@ const fs = require("fs");
 const path = require("path");
 const { alphaOf, contrast } = require("./lib/color");
 const { PAIRS, THEMES_DIR, generate, serialize } = require("./make-v2");
+const { findVSCodeApp } = require("./lib/vscode");
 
 const ROOT = path.join(__dirname, "..");
 const TRANSPARENCY_LIST = path.join(__dirname, "needs-transparency.json");
-const VSCODE_WORKBENCH = "/Applications/Visual Studio Code.app/Contents/Resources/app/out/vs/workbench/workbench.desktop.main.js";
 
 // [foreground key, background key, minimum WCAG contrast ratio]
 const CONTRAST_RULES = [
@@ -37,7 +37,7 @@ const CONTRAST_RULES = [
 const MIN_SYNTAX_CONTRAST = 4;
 
 function updateTransparencyList() {
-	const source = fs.readFileSync(VSCODE_WORKBENCH, "utf8");
+	const source = fs.readFileSync(path.join(findVSCodeApp(), "out", "vs", "workbench", "workbench.desktop.main.js"), "utf8");
 	// color registrations look like: xx("key", {defaults}, d(123, null), !0)  <- !0 = needs transparency
 	const re = /[A-Za-z_$]{1,4}\("([a-zA-Z][a-zA-Z0-9.]+)",(\{[^{}]*\}|null|"[^"]*"|[A-Za-z_$][\w$.()",. ]*?),\s*[A-Za-z_$]{1,3}\(\d+,null\),!0\)/g;
 	const keys = [...new Set([...source.matchAll(re)].map(m => m[1]))].sort();

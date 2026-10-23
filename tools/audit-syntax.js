@@ -1,7 +1,7 @@
 // Compares the syntax colors of the Claude themes with VS Code's Light/Dark 2026, token by token.
 //
 // It tokenizes the files in tools/audit-samples/ with VS Code's own TextMate engine and grammars
-// (vscode-textmate + vscode-oniguruma, extracted from the installed app) and reports the tokens
+// (vscode-textmate + vscode-oniguruma, extracted from the installed app, see lib/vscode.js) and reports the tokens
 // that the default theme colors (or makes bold/italic) while the Claude theme leaves them as plain text.
 // Cases listed in ACCEPTED were left uncolored on purpose; any other finding makes the script fail.
 //
@@ -11,11 +11,12 @@ const fs = require("fs");
 const os = require("os");
 const path = require("path");
 const { toHsl } = require("./lib/color");
+const { findVSCodeApp, userExtensionsDir } = require("./lib/vscode");
 
 const ROOT = path.join(__dirname, "..");
 const SAMPLES_DIR = path.join(__dirname, "audit-samples");
-const VSCODE_APP = "/Applications/Visual Studio Code.app/Contents/Resources/app";
-const USER_EXTENSIONS = path.join(os.homedir(), ".vscode", "extensions");
+const VSCODE_APP = findVSCodeApp();
+const USER_EXTENSIONS = userExtensionsDir();
 
 const SAMPLES = {
 	"sample.sh": "source.shell", "sample.css": "source.css", "sample.scss": "source.css.scss", "sample.ini": "source.ini",

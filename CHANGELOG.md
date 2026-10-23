@@ -1,5 +1,9 @@
 # Changelog
 
+## Unreleased
+
+- Tools: `npm run audit` and `check.js --update-transparency-list` find VS Code on macOS, Windows (including versioned install folders) and Linux, or through `code` on the PATH; `VSCODE_APP` overrides the location.
+
 ## 0.2.4
 
 Compared token by token with Light/Dark 2026 (VS Code's own TextMate engine, 16 sample languages) and colored the cases the Claude syntax left as plain text:
