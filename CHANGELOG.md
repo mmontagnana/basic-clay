@@ -1,7 +1,9 @@
 # Changelog
 
-## Unreleased
+## 0.3.0
 
+- New **Claude HC Dark** and **Claude HC Light** high contrast themes, generated from V1 (`npm run build:hc`): pure black / white backgrounds; HC Dark has clay borders and a warm yellow focus, HC Light warm dark gray borders and a dark clay focus; syntax colors at 7:1 or more.
+- `npm run check` validates the HC themes with stricter contrast; `npm run audit` also compares them with VS Code's high contrast themes.
 - Tools: `npm run audit` and `check.js --update-transparency-list` find VS Code on macOS, Windows (including versioned install folders) and Linux, or through `code` on the PATH; `VSCODE_APP` overrides the location.
 
 ## 0.2.4

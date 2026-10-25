@@ -1,8 +1,8 @@
 {
 	"name": "basic-theme",
 	"displayName": "Basic Theme",
-	"description": "Light 2026 and Dark 2026 recolored with the palettes of Claude (classic V1 and current V2).",
-	"version": "0.2.4",
+	"description": "Light 2026 and Dark 2026 recolored with the palettes of Claude (classic V1, current V2 and high contrast).",
+	"version": "0.3.0",
 	"publisher": "marcom",
 	"icon": "media/icon.png",
 	"private": true,
@@ -13,6 +13,7 @@
 	},
 	"scripts": {
 		"build:v2": "node tools/make-v2.js",
+		"build:hc": "node tools/make-hc.js",
 		"check": "node tools/check.js",
 		"audit": "node tools/audit-syntax.js",
 		"package": "npm run check && npx @vscode/vsce package"
@@ -48,6 +49,18 @@
 				"label": "Claude Dark V2",
 				"uiTheme": "vs-dark",
 				"path": "./themes/claude-dark-v2.json"
+			},
+			{
+				"id": "Claude HC Dark",
+				"label": "Claude HC Dark",
+				"uiTheme": "hc-black",
+				"path": "./themes/claude-hc-dark.json"
+			},
+			{
+				"id": "Claude HC Light",
+				"label": "Claude HC Light",
+				"uiTheme": "hc-light",
+				"path": "./themes/claude-hc-light.json"
 			}
 		]
 	}

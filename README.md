@@ -1,11 +1,12 @@
 # Basic Theme
 
-Four VS Code color themes built from the default **Light 2026** and **Dark 2026** themes and recolored with the palettes of the **Claude** app (claude.ai / Claude Desktop):
+Six VS Code color themes built from the default **Light 2026** and **Dark 2026** themes and recolored with the palettes of the **Claude** app (claude.ai / Claude Desktop):
 
 - **Claude Light V1** and **Claude Dark V1** use the "classic" claude.ai palette: ivory backgrounds and warm grays in the light theme, warm dark grays in the dark theme.
 - **Claude Light V2** and **Claude Dark V2** use the current claude.ai palette (v2), which is more neutral: barely warm off-whites in the light theme, near-black grays in the dark theme.
+- **Claude HC Dark** and **Claude HC Light** are high contrast themes (see below).
 
-All four share the clay accent (`#c6613f` / `#d97757`), also used for the active line number (and for the cursor in the light themes; the dark themes use a warm yellow `#ffe500` cursor, the one hue the syntax colors never use), and the `claude-chat-light` / `claude-chat-dark` syntax themes that claude.ai uses for code blocks, plus extra rules for Markdown, diffs, log files, `.env` keys, CSS values and variables, INI sections, SQL names and constants.
+All of them share the clay accent (`#c6613f` / `#d97757`), also used for the active line number (and for the cursor in the light themes; the dark themes use a warm yellow `#ffe500` cursor, the one hue the syntax colors never use), and the `claude-chat-light` / `claude-chat-dark` syntax themes that claude.ai uses for code blocks, plus extra rules for Markdown, diffs, log files, `.env` keys, CSS values and variables, INI sections, SQL names and constants.
 
 | Surface | Light V1 | Light V2 | Dark V1 | Dark V2 |
 | --- | --- | --- | --- | --- |
@@ -32,23 +33,30 @@ Two roles differ: numbers are cyan instead of orange, and types/classes are oran
 
 `claude-chat-light` is **not** based on Atom One Light (keywords 280° vs 301°, tags 355° vs 5°, orange 25° vs 41°): it uses the same hues as the dark scheme, darkened (lightness 25-38%) and fully saturated, which is why it looks brighter than One Light.
 
+### High contrast
+
+High contrast themes are a different kind of theme for VS Code (`uiTheme` `hc-black` / `hc-light`): it draws outlines instead of filled selections and hovers, drops shadows and puts a border around every part of the UI. Like VS Code's own HC themes, Claude HC Dark and Claude HC Light set only a few UI colors on a pure black / white background: clay borders (`contrastBorder`) with a warm yellow focus and active element in HC Dark (the dark cursor color), warm dark gray borders with a dark clay focus in HC Light, Claude blue for info, and ivory or near-black text. Everything else comes from VS Code's high contrast defaults.
+
+The syntax colors are the V1 ones, each pushed to at least **7:1** against the background (WCAG AAA) while keeping its hue. VS Code switches to them automatically when the OS asks for more contrast (`window.autoDetectHighContrast`, on macOS *System Settings > Accessibility > Display > Increase contrast*), using `workbench.preferredHighContrastColorTheme` and `workbench.preferredHighContrastLightColorTheme`.
+
 ### V1 and V2
 
 The V2 themes are generated from the V1 themes: palette colors are mapped one to one, and every other gray is recomputed so that it keeps the same contrast ratio it has in V1 against the side bar (input placeholders: against the input background).
 
 ## Structure
 
-- `themes/claude-{light,dark}-{v1,v2}.json`: the themes. Keys that are not listed fall back to the VS Code defaults, which are often derived from the colors that are set. Thanks to the `$schema` at the top of each file, VS Code autocompletes and documents every available color key while you edit.
+- `themes/claude-{light,dark}-{v1,v2}.json`, `themes/claude-hc-{dark,light}.json`: the themes. Keys that are not listed fall back to the VS Code defaults, which are often derived from the colors that are set. Thanks to the `$schema` at the top of each file, VS Code autocompletes and documents every available color key while you edit.
 - `package.json`: the extension manifest.
 - `media/icon.svg`: source of the extension icon; `media/icon.png` (128×128) is what the manifest uses.
 - `tools/`: maintenance scripts (Node.js, no dependencies), excluded from the packaged extension.
 
 ## Editing the themes
 
-Edit the **V1** themes, then regenerate the V2 themes and check everything:
+Edit the **V1** themes, then regenerate the V2 and high contrast themes and check everything:
 
 ```sh
 npm run build:v2   # rewrites themes/claude-*-v2.json from the V1 themes
+npm run build:hc   # rewrites themes/claude-hc-*.json from the V1 themes
 npm run check      # validates all four themes
 ```
 
@@ -57,9 +65,9 @@ npm run check      # validates all four themes
 - a theme is not valid JSON, or does not match its entry in `package.json`;
 - a color that VS Code requires to be transparent is opaque (the "This color must be transparent or it will obscure content" warning);
 - text, borders or syntax colors fall below a minimum contrast ratio;
-- a V2 theme is out of sync with its V1 theme.
+- a V2 or HC theme is out of sync with its V1 theme (HC themes are checked with stricter contrast: 7:1 for text, links and syntax).
 
-To compare the syntax colors with VS Code's Light/Dark 2026, token by token:
+To compare the syntax colors with VS Code's Light/Dark 2026 and high contrast themes, token by token:
 
 ```sh
 npm run audit      # node tools/audit-syntax.js [--all]
@@ -81,7 +89,7 @@ Press <kbd>F5</kbd> (launch configuration *Run theme*): an *Extension Developmen
 
 ```sh
 npm run package   # runs the checks, then builds the .vsix
-code --install-extension basic-theme-0.2.4.vsix
+code --install-extension basic-theme-0.3.0.vsix
 ```
 
 After each change, bump `version` in `package.json`, run both commands again and reload the window (*Developer: Reload Window*).
