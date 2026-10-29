@@ -636,6 +636,14 @@
 		},
 		{
 			"scope": [
+				"constant.other.option"
+			],
+			"settings": {
+				"foreground": "#5eeded"
+			}
+		},
+		{
+			"scope": [
 				"entity.name.type",
 				"entity.name.class",
 				"entity.other.inherited-class",

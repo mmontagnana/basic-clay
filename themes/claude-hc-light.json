@@ -261,6 +261,14 @@
 		},
 		{
 			"scope": [
+				"constant.other.option"
+			],
+			"settings": {
+				"foreground": "#006161"
+			}
+		},
+		{
+			"scope": [
 				"entity.name.type",
 				"entity.name.class",
 				"entity.other.inherited-class",

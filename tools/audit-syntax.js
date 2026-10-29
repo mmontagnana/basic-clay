@@ -3,7 +3,8 @@
 //
 // It tokenizes the files in tools/audit-samples/ with VS Code's own TextMate engine and grammars
 // (vscode-textmate + vscode-oniguruma, extracted from the installed app, see lib/vscode.js) and reports the tokens
-// that the default theme colors (or makes bold/italic) while the Claude theme leaves them as plain text.
+// that the default theme colors (or makes bold/italic) while the Claude theme leaves them as plain text, or gives
+// them the string color of their context although the default theme sets them apart from strings.
 // Cases listed in ACCEPTED were left uncolored on purpose; any other finding makes the script fail.
 //
 // Usage: node tools/audit-syntax.js [--all]   (--all also prints the accepted cases)
@@ -37,6 +38,7 @@ const ACCEPTED = [
 	// The high contrast themes (based on Dark+/Light+) color every variable:
 	"variable.other.readwrite", // TS imports, PowerShell $name
 	"variable.other.object", // console, Math, process.env
+	"variable.other.property", // TS ${this.name} in a template string
 	"variable.other.assignment", // shell NAME=
 	"variable.other.for", // shell for f in
 	"variable.other.makefile", // CC :=
@@ -132,6 +134,12 @@ function grammarIndex() {
 	return { files, injections };
 }
 
+// Color the theme gives to the plain "string" scope (the last matching rule wins, as in VS Code).
+function stringColor(theme) {
+	const rule = theme.tokenColors.findLast(r => [r.scope].flat().flatMap(s => String(s).split(",")).some(s => s.trim() === "string") && r.settings?.foreground);
+	return (rule?.settings.foreground ?? theme.foreground).toLowerCase();
+}
+
 async function main() {
 	const showAll = process.argv.includes("--all");
 	const { vsctm, oniguruma, wasm } = loadEngine();
@@ -170,13 +178,18 @@ async function main() {
 		const claude = readJson(path.join(ROOT, "themes", themeFile));
 		const reference = loadDefaultTheme(defaultId);
 		const themes = [reference, claude].map(t => ({ foreground: t.colors["editor.foreground"], background: t.colors["editor.background"], tokenColors: t.tokenColors }));
+		const strings = themes.map(stringColor);
 		const findings = new Map();
 		for (const [file, scopeName] of Object.entries(SAMPLES)) {
 			const [a, b] = await Promise.all(themes.map(t => tokenize(t, file, scopeName)));
 			a.forEach((ref, i) => {
 				const ours = b[i];
 				const colored = ref.foreground !== themes[0].foreground.toLowerCase() && toHsl(ref.foreground).s >= 20;
-				const lost = (colored && ours.foreground === themes[1].foreground.toLowerCase()) || (ref.fontStyle && !ours.fontStyle);
+				// A token the default theme sets apart from strings but that, in the Claude theme, inherits the string
+				// color of its context (e.g. shell options inside command arguments) is lost as well.
+				const merged = colored && !/^(string|punctuation\.definition\.string)/.test(ref.scope)
+					&& ref.foreground !== strings[0] && ours.foreground === strings[1];
+				const lost = (colored && ours.foreground === themes[1].foreground.toLowerCase()) || merged || (ref.fontStyle && !ours.fontStyle);
 				if (!lost) return;
 				const key = `${file}: ${ref.scope}`;
 				if (!findings.has(key)) findings.set(key, { scope: ref.scope, reference: ref.foreground, texts: new Set() });
@@ -191,7 +204,7 @@ async function main() {
 		if (showAll) for (const f of accepted) console.log(`  · ${f.scope}  ${[...f.texts].slice(0, 5).join(" ")}`);
 	}
 	if (unexpected) {
-		console.error(`\n${unexpected} token kind(s) colored by the default theme but plain in a Claude theme: add a rule, or list them in ACCEPTED.`);
+		console.error(`\n${unexpected} token kind(s) colored by the default theme but plain (or string-colored) in a Claude theme: add a rule, or list them in ACCEPTED.`);
 		process.exit(1);
 	}
 }

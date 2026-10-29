@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.3.1
+
+- Shell: command options (`-v`, `--prefix`, `-rf`) use the constant color (teal) instead of the string green of the arguments around them, as the default themes set them apart.
+- `npm run audit` also reports tokens that the default theme sets apart from strings but that a Claude theme colors as strings.
+
 ## 0.3.0
 
 - New **Claude HC Dark** and **Claude HC Light** high contrast themes, generated from V1 (`npm run build:hc`): pure black / white backgrounds; HC Dark has clay borders and a warm yellow focus, HC Light warm dark gray borders and a dark clay focus; syntax colors at 7:1 or more.
