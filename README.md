@@ -57,7 +57,7 @@ Edit the **V1** themes, then regenerate the V2 and high contrast themes and chec
 ```sh
 npm run build:v2   # rewrites themes/claude-*-v2.json from the V1 themes
 npm run build:hc   # rewrites themes/claude-hc-*.json from the V1 themes
-npm run check      # validates all four themes
+npm run check      # validates all six themes
 ```
 
 `npm run check` fails when:
@@ -75,11 +75,41 @@ npm run audit      # node tools/audit-syntax.js [--all]
 
 It tokenizes the files in `tools/audit-samples/` with VS Code's own TextMate engine and grammars (extracted from the installed app) and lists the tokens that the default themes color but the Claude themes leave as plain text. Cases left uncolored on purpose are listed in `ACCEPTED` in the script; anything else makes it fail. Run it after VS Code updates, or add a sample file to cover a new language.
 
+To see what a VS Code release changed in the built-in themes the Claude themes are based on:
+
+```sh
+npm run diff-defaults   # node tools/diff-defaults.js [--update]
+```
+
+It compares Light/Dark 2026 and the two high contrast themes of the installed VS Code with the snapshot in `tools/default-themes.json`, and lists the UI colors, token rules and semantic token colors that were added, removed or changed, each next to the value in the Claude theme. It also lists the UI colors that Light/Dark 2026 set and the V1 themes do not, which VS Code would fill with its own defaults. Bring over what applies to the V1 themes, then run `npm run diff-defaults -- --update` to move the snapshot to the new version.
+
 The list of colors that must be transparent is in `tools/needs-transparency.json`. After a VS Code update, refresh it from the installed app with `node tools/check.js --update-transparency-list`.
 
-The tools work on macOS, Windows and Linux. The two that read VS Code's internals (`npm run audit` and `--update-transparency-list`) look for VS Code in the standard install locations, then through the `code` command on the PATH; if yours is elsewhere, set `VSCODE_APP` to its `resources/app` folder (and `VSCODE_EXTENSIONS` for a non-standard extensions folder).
+The tools work on macOS, Windows and Linux. The ones that read VS Code's internals (`npm run audit`, `npm run diff-defaults` and `--update-transparency-list`) look for VS Code in the standard install locations, then through the `code` command on the PATH; if yours is elsewhere, set `VSCODE_APP` to its `resources/app` folder (and `VSCODE_EXTENSIONS` for a non-standard extensions folder).
 
 Theme files must keep the `.json` extension: VS Code parses any other extension (including `.jsonc`) as a TextMate XML theme. Comments and trailing commas are allowed anyway.
+
+## After a VS Code update
+
+The tools read the installed VS Code, so update VS Code first, then:
+
+```sh
+npm run diff-defaults                            # 1. what the release changed in the built-in themes
+npm run audit                                    # 2. syntax colors, token by token
+node tools/check.js --update-transparency-list   # 3. colors that must be transparent
+git diff tools/needs-transparency.json           #    any change here comes from the release
+```
+
+Bring over to the V1 themes what applies, then:
+
+```sh
+npm run build:v2
+npm run build:hc
+npm run check                        # also checks against the refreshed transparency list
+npm run diff-defaults -- --update    # moves the snapshot to the new VS Code version
+```
+
+Finally bump `version` in `package.json`, add a `CHANGELOG.md` entry and build the package (see *Installing*).
 
 ## Trying out changes
 
@@ -89,7 +119,7 @@ Press <kbd>F5</kbd> (launch configuration *Run theme*): an *Extension Developmen
 
 ```sh
 npm run package   # runs the checks, then builds the .vsix
-code --install-extension basic-theme-0.3.0.vsix
+code --install-extension basic-theme-$(node -p "require('./package.json').version").vsix
 ```
 
 After each change, bump `version` in `package.json`, run both commands again and reload the window (*Developer: Reload Window*).

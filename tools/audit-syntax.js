@@ -13,7 +13,7 @@ const fs = require("fs");
 const os = require("os");
 const path = require("path");
 const { toHsl } = require("./lib/color");
-const { findVSCodeApp, userExtensionsDir } = require("./lib/vscode");
+const { findVSCodeApp, userExtensionsDir, readJson, vscodeVersion, loadDefaultTheme } = require("./lib/vscode");
 
 const ROOT = path.join(__dirname, "..");
 const SAMPLES_DIR = path.join(__dirname, "audit-samples");
@@ -74,7 +74,7 @@ function readAsar(archive) {
 }
 
 function loadEngine() {
-	const version = JSON.parse(fs.readFileSync(path.join(VSCODE_APP, "package.json"), "utf8")).version;
+	const version = vscodeVersion(VSCODE_APP);
 	const cache = path.join(os.tmpdir(), "basic-theme-audit", `vscode-${version}`);
 	const files = ["vscode-textmate/release/main.js", "vscode-oniguruma/release/main.js"];
 	if (!files.every(f => fs.existsSync(path.join(cache, f)))) {
@@ -91,11 +91,6 @@ function loadEngine() {
 	};
 }
 
-const readJson = file => {
-	const text = fs.readFileSync(file, "utf8");
-	try { return JSON.parse(text); } catch { return JSON.parse(text.replace(/^\s*\/\/.*$/gm, "").replace(/,(\s*[}\]])/g, "$1")); }
-};
-
 // Editor colors that VS Code takes from its color registry when a theme does not set them.
 const REGISTRY_EDITOR_COLORS = {
 	vs: { "editor.foreground": "#333333", "editor.background": "#ffffff" },
@@ -104,17 +99,10 @@ const REGISTRY_EDITOR_COLORS = {
 	"hc-light": { "editor.foreground": "#292929", "editor.background": "#ffffff" },
 };
 
-// Built-in theme by id, with its include chain resolved (included rules first, as VS Code does).
-function loadDefaultTheme(id) {
-	const dir = path.join(VSCODE_APP, "extensions", "theme-defaults");
-	const entry = readJson(path.join(dir, "package.json")).contributes.themes.find(t => t.id === id);
-	const load = file => {
-		const theme = readJson(file);
-		const parent = theme.include ? load(path.join(path.dirname(file), theme.include)) : { colors: {}, tokenColors: [] };
-		return { colors: { ...parent.colors, ...theme.colors }, tokenColors: [...parent.tokenColors, ...(theme.tokenColors || [])] };
-	};
-	const theme = load(path.join(dir, entry.path));
-	return { ...theme, colors: { ...REGISTRY_EDITOR_COLORS[entry.uiTheme], ...theme.colors } };
+// Built-in theme by id, with the editor colors it leaves to the registry filled in.
+function loadReference(id) {
+	const theme = loadDefaultTheme(id, VSCODE_APP);
+	return { ...theme, colors: { ...REGISTRY_EDITOR_COLORS[theme.uiTheme], ...theme.colors } };
 }
 
 function grammarIndex() {
@@ -176,7 +164,7 @@ async function main() {
 	let unexpected = 0;
 	for (const [themeFile, defaultId] of PAIRS) {
 		const claude = readJson(path.join(ROOT, "themes", themeFile));
-		const reference = loadDefaultTheme(defaultId);
+		const reference = loadReference(defaultId);
 		const themes = [reference, claude].map(t => ({ foreground: t.colors["editor.foreground"], background: t.colors["editor.background"], tokenColors: t.tokenColors }));
 		const strings = themes.map(stringColor);
 		const findings = new Map();

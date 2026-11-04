@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.3.2
+
+- New `npm run diff-defaults`: compares Light/Dark 2026 and the high contrast themes of the installed VS Code with a snapshot (`tools/default-themes.json`, taken from VS Code 1.145.0) and lists what a release added, removed or changed, plus the UI colors Light/Dark 2026 set and the V1 themes do not.
+- Colors added in recent VS Code releases: the confetti colors (Claude red, clay, yellow, green, blue and purple, as the charts) and a darker red for hovering the status bar error item.
+
 ## 0.3.1
 
 - Shell: command options (`-v`, `--prefix`, `-rf`) use the constant color (teal) instead of the string green of the arguments around them, as the default themes set them apart.

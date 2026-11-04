@@ -66,7 +66,31 @@ function findVSCodeApp() {
 	return found;
 }
 
+const readJson = file => {
+	const text = fs.readFileSync(file, "utf8");
+	try { return JSON.parse(text); } catch { return JSON.parse(text.replace(/^\s*\/\/.*$/gm, "").replace(/,(\s*[}\]])/g, "$1")); }
+};
+
+const vscodeVersion = (app = findVSCodeApp()) => readJson(path.join(app, "package.json")).version;
+
+// Built-in theme by id, with its include chain resolved (included rules first, as VS Code does).
+function loadDefaultTheme(id, app = findVSCodeApp()) {
+	const dir = path.join(app, "extensions", "theme-defaults");
+	const entry = readJson(path.join(dir, "package.json")).contributes.themes.find(t => t.id === id);
+	if (!entry) throw new Error(`built-in theme "${id}" not found in ${dir}`);
+	const load = file => {
+		const theme = readJson(file);
+		const parent = theme.include ? load(path.join(path.dirname(file), theme.include)) : { colors: {}, tokenColors: [], semanticTokenColors: {} };
+		return {
+			colors: { ...parent.colors, ...theme.colors },
+			tokenColors: [...parent.tokenColors, ...(theme.tokenColors || [])],
+			semanticTokenColors: { ...parent.semanticTokenColors, ...theme.semanticTokenColors },
+		};
+	};
+	return { uiTheme: entry.uiTheme, ...load(path.join(dir, entry.path)) };
+}
+
 // User extensions folder (the same on every platform), overridable with VSCODE_EXTENSIONS.
 const userExtensionsDir = () => process.env.VSCODE_EXTENSIONS || path.join(os.homedir(), ".vscode", "extensions");
 
-module.exports = { findVSCodeApp, userExtensionsDir, standardLocations };
+module.exports = { findVSCodeApp, userExtensionsDir, standardLocations, readJson, vscodeVersion, loadDefaultTheme };
