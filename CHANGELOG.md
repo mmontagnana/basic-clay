@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.3.3
+
+- VS Code 1.146: the placeholder text of an empty editor (`editor.placeholder.foreground`, new in Light/Dark 2026) uses the secondary text gray of each palette.
+
 ## 0.3.2
 
 - New `npm run diff-defaults`: compares Light/Dark 2026 and the high contrast themes of the installed VS Code with a snapshot (`tools/default-themes.json`, taken from VS Code 1.145.0) and lists what a release added, removed or changed, plus the UI colors Light/Dark 2026 set and the V1 themes do not.

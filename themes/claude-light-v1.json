@@ -128,6 +128,7 @@
 		"editor.inactiveSelectionBackground": "#c6613f1a",
 		"editor.lineHighlightBackground": "#e6e4dc40",
 		"editor.lineHighlightBorder": "#f0eee6",
+		"editor.placeholder.foreground": "#73726c",
 		"editor.rangeHighlightBackground": "#1f1e1d15",
 		"editor.selectionBackground": "#c6613f40",
 		"editor.selectionHighlightBackground": "#c6613f15",

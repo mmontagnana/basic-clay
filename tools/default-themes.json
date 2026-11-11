@@ -1,5 +1,5 @@
 {
-	"vscode": "1.145.0",
+	"vscode": "1.146.0",
 	"themes": {
 		"Light 2026": {
 			"colors": {
@@ -100,6 +100,7 @@
 				"editor.hoverHighlightBackground": "#00000015",
 				"editor.inactiveSelectionBackground": "#0069cc1a",
 				"editor.lineHighlightBackground": "#eaeaea40",
+				"editor.placeholder.foreground": "#707070",
 				"editor.rangeHighlightBackground": "#00000015",
 				"editor.selectionBackground": "#0069cc40",
 				"editor.selectionHighlightBackground": "#0069cc15",
@@ -1174,6 +1175,7 @@
 				"editor.hoverHighlightBackground": "#ffffff13",
 				"editor.inactiveSelectionBackground": "#27678260",
 				"editor.lineHighlightBackground": "#242526",
+				"editor.placeholder.foreground": "#8c8c8c",
 				"editor.rangeHighlightBackground": "#ffffff13",
 				"editor.selectionBackground": "#276782dd",
 				"editor.selectionHighlightBackground": "#27678260",
