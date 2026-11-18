@@ -5,7 +5,12 @@
 // VS Code version. The script compares the installed VS Code with it and lists the UI colors, token rules
 // and semantic token colors that were added, removed or changed, next to the value in the Claude theme.
 // It also lists the UI colors that Light/Dark 2026 set and the V1 themes do not: VS Code would fill them
-// with its own defaults, outside the Claude palette. Either finding makes the script fail.
+// with its own defaults, outside the Claude palette.
+//
+// The snapshot also holds the color registry, the default of every color VS Code registers (see
+// lib/color-registry.js): colors that no theme sets, such as a new one in a release, get these defaults. The
+// script lists the colors that were added, removed or whose defaults changed, and marks with ✗ those whose
+// light or dark default is a fixed color the V1 theme does not set. Any of these findings makes it fail.
 //
 // Usage: node tools/diff-defaults.js [--update]
 //   --update  rewrites the snapshot from the installed VS Code (do it once the changes are dealt with).
@@ -13,6 +18,7 @@
 const fs = require("fs");
 const path = require("path");
 const { findVSCodeApp, readJson, vscodeVersion, loadDefaultTheme } = require("./lib/vscode");
+const { TYPES, loadColorRegistry, isFixed } = require("./lib/color-registry");
 
 const ROOT = path.join(__dirname, "..");
 const SNAPSHOT = path.join(__dirname, "default-themes.json");
@@ -50,7 +56,13 @@ const normalize = theme => ({
 function takeSnapshot(app) {
 	const themes = {};
 	for (const [id] of PAIRS) themes[id] = normalize(loadDefaultTheme(id, app));
-	return { vscode: vscodeVersion(app), themes };
+	return { vscode: vscodeVersion(app), themes, registry: loadColorRegistry(app) };
+}
+
+// One line per registered color, so that the snapshot stays readable.
+function serialize(snapshot) {
+	const registry = Object.entries(snapshot.registry).map(([key, value]) => `\t\t${JSON.stringify(key)}: ${JSON.stringify(value)}`);
+	return JSON.stringify({ ...snapshot, registry: "REGISTRY" }, null, "\t").replace('"REGISTRY"', `{\n${registry.join(",\n")}\n\t}`) + "\n";
 }
 
 const show = value => value === undefined ? "not set" : typeof value === "string" ? value : JSON.stringify(value);
@@ -59,7 +71,7 @@ function main() {
 	const app = findVSCodeApp();
 	const current = takeSnapshot(app);
 	if (process.argv.includes("--update") || !fs.existsSync(SNAPSHOT)) {
-		fs.writeFileSync(SNAPSHOT, JSON.stringify(current, null, "\t") + "\n");
+		fs.writeFileSync(SNAPSHOT, serialize(current));
 		console.log(`Snapshot of VS Code ${current.vscode} written to ${path.relative(ROOT, SNAPSHOT)}`);
 	}
 	const previous = readJson(SNAPSHOT);
@@ -87,9 +99,40 @@ function main() {
 		for (const line of lines) console.log(line);
 		for (const key of absent) console.log(`  ✗ ${key}: ${after.colors[key]} in ${id}, not set in ${file}`);
 	}
-	if (changes) console.error(`\n${changes} change(s) in the built-in themes: bring over to the V1 themes what applies, then run with --update.`);
-	if (missing) console.error(`\n${missing} color(s) set by Light/Dark 2026 but not by a V1 theme: add them (then npm run build:v2 / build:hc).`);
+	const registry = diffRegistry(previous.registry, current);
+	changes += registry.changes;
+	missing += registry.missing;
+
+	if (changes) console.error(`\n${changes} change(s) in the built-in themes or the color registry: bring over to the V1 themes what applies, then run with --update.`);
+	if (missing) console.error(`\n${missing} color(s) set by Light/Dark 2026, or with a fixed default, but not by a V1 theme: add them (then npm run build:v2 / build:hc).`);
 	if (changes || missing) process.exit(1);
+}
+
+function diffRegistry(before, current) {
+	const after = current.registry;
+	if (!before) {
+		console.log("\nColor registry: not in the snapshot, run with --update to add it");
+		return { changes: 0, missing: 0 };
+	}
+	const v1 = Object.fromEntries([["light", PAIRS[0]], ["dark", PAIRS[1]]].map(([type, [id, file]]) => [type, { id, file, colors: normalize(readJson(path.join(ROOT, "themes", file))).colors }]));
+	const lines = [], marks = [];
+	for (const key of Object.keys({ ...before, ...after }).sort((a, b) => a.localeCompare(b))) {
+		const [a, b] = [before[key], after[key]];
+		if (JSON.stringify(a) === JSON.stringify(b)) continue;
+		const sign = !a ? "+" : !b ? "-" : "~";
+		const changed = TYPES.filter(type => sign !== "~" || JSON.stringify(a[type]) !== JSON.stringify(b[type]));
+		const values = changed.map(type => `${type} ${sign === "~" ? `${show(a[type])} → ${show(b[type])}` : show((a || b)[type])}`);
+		const claude = Object.values(v1).map(({ file, colors }) => `${file}: ${show(colors[key])}`);
+		lines.push(`  ${sign} ${key}: ${values.join(", ")}   (${claude.join(", ")})`);
+		if (!b) continue;
+		for (const [type, { id, file, colors }] of Object.entries(v1)) {
+			// Colors that Light/Dark 2026 set are already checked against the V1 themes above.
+			if (changed.includes(type) && isFixed(b[type]) && !(key in colors) && !(key in current.themes[id].colors)) marks.push(`  ✗ ${key}: fixed ${type} default ${b[type]}, not set in ${file}`);
+		}
+	}
+	console.log(`\nColor registry: ${lines.length} change(s)` + (marks.length ? `, ${marks.length} fixed default(s) not set in a V1 theme` : ""));
+	for (const line of [...lines, ...marks]) console.log(line);
+	return { changes: lines.length, missing: marks.length };
 }
 
 main();

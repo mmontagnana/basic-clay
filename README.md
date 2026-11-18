@@ -81,7 +81,11 @@ To see what a VS Code release changed in the built-in themes the Claude themes a
 npm run diff-defaults   # node tools/diff-defaults.js [--update]
 ```
 
-It compares Light/Dark 2026 and the two high contrast themes of the installed VS Code with the snapshot in `tools/default-themes.json`, and lists the UI colors, token rules and semantic token colors that were added, removed or changed, each next to the value in the Claude theme. It also lists the UI colors that Light/Dark 2026 set and the V1 themes do not, which VS Code would fill with its own defaults. Bring over what applies to the V1 themes, then run `npm run diff-defaults -- --update` to move the snapshot to the new version.
+It compares Light/Dark 2026 and the two high contrast themes of the installed VS Code with the snapshot in `tools/default-themes.json`, and lists the UI colors, token rules and semantic token colors that were added, removed or changed, each next to the value in the Claude theme. It also lists the UI colors that Light/Dark 2026 set and the V1 themes do not, which VS Code would fill with its own defaults.
+
+The snapshot also holds VS Code's color registry: the default value of every color VS Code registers, read from the installed app (`tools/lib/color-registry.js`). A color no theme sets gets this default, which is how a new color shows up in the Claude themes. The script lists the registered colors that were added, removed or whose defaults changed, and marks with ✗ those whose light or dark default is a fixed color (not derived from another color) that the V1 theme does not set. Changes in VS Code's CSS, such as the minimap opacity fixed in 1.146, remain out of reach: check the release notes.
+
+Bring over what applies to the V1 themes, then run `npm run diff-defaults -- --update` to move the snapshot to the new version.
 
 The list of colors that must be transparent is in `tools/needs-transparency.json`. After a VS Code update, refresh it from the installed app with `node tools/check.js --update-transparency-list`.
 
@@ -94,7 +98,7 @@ Theme files must keep the `.json` extension: VS Code parses any other extension 
 The tools read the installed VS Code, so update VS Code first, then:
 
 ```sh
-npm run diff-defaults                            # 1. what the release changed in the built-in themes
+npm run diff-defaults                            # 1. what the release changed in the built-in themes and color defaults
 npm run audit                                    # 2. syntax colors, token by token
 node tools/check.js --update-transparency-list   # 3. colors that must be transparent
 git diff tools/needs-transparency.json           #    any change here comes from the release

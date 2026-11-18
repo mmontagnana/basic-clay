@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.3.4
+
+- VS Code 1.147: the marker of agent sessions that need input (`agentSessionNeedsInput.foreground`) uses the olive warning color in the light themes, instead of VS Code's fixed amber; the dark themes already follow `list.warningForeground`.
+- `npm run diff-defaults` also tracks VS Code's color registry (the defaults of every registered color, `tools/lib/color-registry.js`): it lists the colors a release adds, removes or changes, and marks the fixed defaults a V1 theme does not set.
+
 ## 0.3.3
 
 - VS Code 1.146: the placeholder text of an empty editor (`editor.placeholder.foreground`, new in Light/Dark 2026) uses the secondary text gray of each palette.

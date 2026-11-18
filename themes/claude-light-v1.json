@@ -37,6 +37,7 @@
 		"agentsChatInput.focusBorder": "#c6613f",
 		"agentsChatInput.foreground": "#141413",
 		"agentsChatInput.placeholderForeground": "#96948d",
+		"agentSessionNeedsInput.foreground": "#667309",
 		"agentsGradient.tintColor": "#c6613f",
 		"agentsNewSessionButton.background": "#1f1e1d00",
 		"agentsNewSessionButton.border": "#d5d3c8",
