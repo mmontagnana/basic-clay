@@ -66,6 +66,8 @@
 		"button.secondaryBorder": "#e6e4dc",
 		"button.secondaryForeground": "#141413",
 		"button.secondaryHoverBackground": "#eeece7",
+		"chart.axis": "#14141366",
+		"chart.guide": "#14141333",
 		"chart.line": "#c6613f",
 		"charts.blue": "#2c84db",
 		"charts.foreground": "#141413",

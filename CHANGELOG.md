@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.3.5
+
+- Light themes: chart axes and guides (`chart.axis`, `chart.guide`) use the text color at 40% and 20%, as the dark themes do, instead of VS Code's black.
+- `npm run diff-defaults` no longer marks fully transparent defaults with ✗: they draw nothing.
+
 ## 0.3.4
 
 - VS Code 1.147: the marker of agent sessions that need input (`agentSessionNeedsInput.foreground`) uses the olive warning color in the light themes, instead of VS Code's fixed amber; the dark themes already follow `list.warningForeground`.

@@ -151,6 +151,7 @@ function loadColorRegistry(app = findVSCodeApp()) {
 }
 
 // A fixed default ignores the theme: no reference to another color, unreadable defaults excluded.
-const isFixed = value => typeof value === "string" && !value.includes("@") && !value.includes("?");
+// A fully transparent one draws nothing, so it does not count.
+const isFixed = value => typeof value === "string" && !value.includes("@") && !value.includes("?") && !/^#(?:[0-9a-f]{6}00|[0-9a-f]{3}0)$/.test(value);
 
 module.exports = { TYPES, loadColorRegistry, isFixed, show };
