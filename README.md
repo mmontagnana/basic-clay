@@ -43,6 +43,43 @@ The syntax colors are the V1 ones, each pushed to at least **7:1** against the b
 
 The V2 themes are generated from the V1 themes: palette colors are mapped one to one, and every other gray is recomputed so that it keeps the same contrast ratio it has in V1 against the side bar (input placeholders: against the input background).
 
+### Removing the side bar and activity bar borders
+
+Users who prefer no borders can remove them in their own `settings.json`, without touching the themes. The keys depend on the layout. In the **modern UI** layout (VS Code 1.147), where the activity bar, the side bars, the editor and the panel are rounded cards, they are:
+
+| Border | Key | Falls back to |
+| --- | --- | --- |
+| Activity bar | `modernActivityBar.border` | `surface.border` |
+| Primary and secondary side bar | none of its own | `surface.border` |
+| Editor | `editor.border` | `surface.border` |
+| Panel | `modernPanel.border` | `surface.border` |
+
+The side bars have no key of their own, so removing their border means making `surface.border` transparent, which removes the editor and panel borders too. To keep those, set them back to the theme's `surface.border` (`#e2dfd6` Light V1, `#e5e4df` Light V2, `#383733` Dark V1, `#2c2b2a` Dark V2):
+
+```jsonc
+"workbench.colorCustomizations": {
+    "[Claude Light V2]": {
+        "modernActivityBar.border": "#00000000",
+        "surface.border": "#00000000",
+        "editor.border": "#e5e4df",
+        "modernPanel.border": "#e5e4df"
+    }
+}
+```
+
+In the **classic** layout, where the parts touch each other, `activityBar.border` and `sideBar.border` are enough (the secondary side bar uses `sideBar.border` as well):
+
+```jsonc
+"workbench.colorCustomizations": {
+    "[Claude Light V2]": {
+        "activityBar.border": "#00000000",
+        "sideBar.border": "#00000000"
+    }
+}
+```
+
+In both layouts the activity bar has the same background as the side bar, so without the border the two merge into one block; the side bar still stands apart from the editor, whose background is different.
+
 ## Structure
 
 - `themes/claude-{light,dark}-{v1,v2}.json`, `themes/claude-hc-{dark,light}.json`: the themes. Keys that are not listed fall back to the VS Code defaults, which are often derived from the colors that are set. Thanks to the `$schema` at the top of each file, VS Code autocompletes and documents every available color key while you edit.
