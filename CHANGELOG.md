@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.4.1
+
+- Claude Light: darker chrome, as the side bar of Claude Desktop looks on macOS: side bar, activity bar, title bar, status bar, panels, tab bar, Agents session list and peek views `#ececec` (were `#f9f9f9`). Borders, hovers and secondary text on them are recomputed with the same contrast as before (secondary text `#707070`, `surface.border` `#d8d8d8`); the editor, the Agents chat and widgets keep their colors.
+
 ## 0.4.0
 
 - One light/dark pair: the classic V1 themes (Claude Light V1, Claude Dark V1) are gone, and the V2 themes are now **Claude Light** and **Claude Dark** (`themes/claude-{light,dark}.json`). Settings that name the old themes (`workbench.colorTheme`, `workbench.preferredLightColorTheme`, `workbench.preferredDarkColorTheme`, `[Claude Light V2]` blocks in `workbench.colorCustomizations`) need the new names.

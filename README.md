@@ -10,10 +10,10 @@ All of them share the clay accent (`#c6613f` / `#d97757`), also used for the act
 | Surface | Claude Light | Claude Dark |
 | --- | --- | --- |
 | Editor | `#fcfcfc` | `#191919` |
-| Side bar, title bar, status bar, panels | `#f9f9f9` | `#1f1f1f` |
+| Side bar, title bar, status bar, panels | `#ececec` | `#1f1f1f` |
 | Menus, inputs, floating widgets | `#ffffff` | `#303030` |
 | Text | `#0b0b0b` | `#e0e0e0` |
-| Secondary text | `#797979` | `#959595` |
+| Secondary text | `#707070` | `#959595` |
 
 ### About the syntax colors
 
@@ -49,15 +49,15 @@ Users who prefer no borders can remove them in their own `settings.json`, withou
 | Editor | `editor.border` | `surface.border` |
 | Panel | `modernPanel.border` | `surface.border` |
 
-The side bars have no key of their own, so removing their border means making `surface.border` transparent, which removes the editor and panel borders too. To keep those, set them back to the theme's `surface.border` (`#e4e4e4` in Claude Light, `#373737` in Claude Dark):
+The side bars have no key of their own, so removing their border means making `surface.border` transparent, which removes the editor and panel borders too. To keep those, set them back to the theme's `surface.border` (`#d8d8d8` in Claude Light, `#373737` in Claude Dark):
 
 ```jsonc
 "workbench.colorCustomizations": {
     "[Claude Light]": {
         "modernActivityBar.border": "#00000000",
         "surface.border": "#00000000",
-        "editor.border": "#e4e4e4",
-        "modernPanel.border": "#e4e4e4"
+        "editor.border": "#d8d8d8",
+        "modernPanel.border": "#d8d8d8"
     }
 }
 ```
