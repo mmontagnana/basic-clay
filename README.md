@@ -3,16 +3,16 @@
 Six VS Code color themes built from the default **Light 2026** and **Dark 2026** themes and recolored with the palettes of the **Claude** app (claude.ai / Claude Desktop):
 
 - **Claude Light V1** and **Claude Dark V1** use the "classic" claude.ai palette: ivory backgrounds and warm grays in the light theme, warm dark grays in the dark theme.
-- **Claude Light V2** and **Claude Dark V2** use the current claude.ai palette (v2), which is neutral: pure gray off-whites in the light theme, near-black grays in the dark theme.
+- **Claude Light V2** and **Claude Dark V2** use the current claude.ai palette (v2), which is neutral: pure gray off-whites in the light theme, dark grays in the dark theme, where (as in claude.ai) the side bar is a shade lighter than the editor.
 - **Claude HC Dark** and **Claude HC Light** are high contrast themes (see below).
 
 All of them share the clay accent (`#c6613f` / `#d97757`), also used for the active line number (and for the cursor in the light themes; the dark themes use a warm yellow `#ffe500` cursor, the one hue the syntax colors never use), and the `claude-chat-light` / `claude-chat-dark` syntax themes that claude.ai uses for code blocks, plus extra rules for Markdown, diffs, log files, `.env` keys, CSS values and variables, INI sections, SQL names and constants.
 
 | Surface | Light V1 | Light V2 | Dark V1 | Dark V2 |
 | --- | --- | --- | --- | --- |
-| Editor | `#faf9f5` | `#fcfcfc` | `#262624` | `#151515` |
-| Side bar, title bar, status bar, panels | `#f5f4ed` | `#f9f9f9` | `#1f1e1d` | `#0b0b0b` |
-| Menus, inputs, floating widgets | `#ffffff` | `#ffffff` | `#30302e` | `#202020` |
+| Editor | `#faf9f5` | `#fcfcfc` | `#262624` | `#191919` |
+| Side bar, title bar, status bar, panels | `#f5f4ed` | `#f9f9f9` | `#1f1e1d` | `#1f1f1f` |
+| Menus, inputs, floating widgets | `#ffffff` | `#ffffff` | `#30302e` | `#303030` |
 | Text | `#141413` | `#0b0b0b` | `#dedcd1` | `#e0e0e0` |
 | Secondary text | `#73726c` | `#797979` | `#9c9a92` | `#959595` |
 
@@ -54,7 +54,7 @@ Users who prefer no borders can remove them in their own `settings.json`, withou
 | Editor | `editor.border` | `surface.border` |
 | Panel | `modernPanel.border` | `surface.border` |
 
-The side bars have no key of their own, so removing their border means making `surface.border` transparent, which removes the editor and panel borders too. To keep those, set them back to the theme's `surface.border` (`#e2dfd6` Light V1, `#e4e4e4` Light V2, `#383733` Dark V1, `#2b2b2b` Dark V2):
+The side bars have no key of their own, so removing their border means making `surface.border` transparent, which removes the editor and panel borders too. To keep those, set them back to the theme's `surface.border` (`#e2dfd6` Light V1, `#e4e4e4` Light V2, `#383733` Dark V1, `#373737` Dark V2):
 
 ```jsonc
 "workbench.colorCustomizations": {

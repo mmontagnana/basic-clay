@@ -31,13 +31,17 @@ const PALETTES = {
 	},
 	dark: {
 		exact: {
-			"#262624": "#151515", "#1f1e1d": "#0b0b0b", "#30302e": "#202020", "#141413": "#080808",
+			"#262624": "#191919", "#1f1e1d": "#1f1f1f", "#30302e": "#303030", "#141413": "#080808",
 			"#faf9f5": "#efefef", "#dedcd1": "#e0e0e0", "#c2c0b6": "#c2c2c2", "#9c9a92": "#959595", "#7b7974": "#797979",
 			"#2c84db": "#5598e7", "#74abe2": "#9ec5f4",
 			"#dd5353": "#e66767", "#fe8181": "#f4abab", "#f48771": "#ec7e7e", "#b53333": "#d03b3b",
 			"#65bb30": "#0ca30c", "#8fd65a": "#91d68b", "#9b87f5": "#9085e9",
 		},
-		chrome: ["#1f1e1d", "#0b0b0b"],
+		chrome: ["#1f1e1d", "#1f1f1f"],
+		// claude.ai's dark surfaces (--cds-surface-*): the chat (#191919) is darker than the side bar
+		// (#1f1f1f), so in the Agents window the chat takes the editor color and the session list the
+		// side bar color (V1 has them the other way round).
+		keys: { "agentsPanel.background": "#191919", "agents.background": "#1f1f1f" },
 	},
 };
 
@@ -86,7 +90,7 @@ function generate(v1) {
 		const background = surface && surface !== key ? v1.colors[surface] : null;
 		return background ? [background, convertColor(background, palette)] : palette.chrome;
 	};
-	const colors = Object.fromEntries(Object.entries(v1.colors).map(([k, v]) => [k, convertColor(v, palette, referenceFor(k))]));
+	const colors = Object.fromEntries(Object.entries(v1.colors).map(([k, v]) => [k, palette.keys?.[k] ?? convertColor(v, palette, referenceFor(k))]));
 	return { ...v1, name: v1.name.replace(/V1$/, "V2"), colors };
 }
 

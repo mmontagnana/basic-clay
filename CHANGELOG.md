@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.3.7
+
+- Dark V2: lighter surfaces, from claude.ai's new dark surfaces (`--cds-surface-*`): editor and Agents chat `#191919`, side bar, title bar, status bar, panels and Agents session list `#1f1f1f` (a shade lighter than the editor, as in claude.ai; it was `#0b0b0b`), menus, inputs and widgets `#303030`. Borders, hovers and selections are recomputed with the same contrast as before.
+
 ## 0.3.6
 
 - V2 themes: neutral grays, as claude.ai now uses them (its v2 gray scale has lost its warm tint, saturation 0). Light V2: editor `#fcfcfc`, side bar `#f9f9f9`, secondary text `#797979`; Dark V2: widgets `#202020`, text `#e0e0e0`, secondary text `#959595`. Every other V2 gray is recomputed as a neutral gray with the same contrast as before.
