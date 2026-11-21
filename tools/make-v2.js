@@ -3,14 +3,14 @@
 // - Palette colors (surfaces, text, status colors) are mapped one to one.
 // - Every other gray is recomputed so that it keeps the WCAG contrast ratio it has in V1
 //   against the side bar (or against the background listed in REFERENCE_BACKGROUND),
-//   then tinted like the v2 gray scale (hue 50, very low saturation).
+//   as a neutral gray, like the v2 gray scale claude.ai uses as of November 2026 (saturation 0).
 // - Everything else (clay accent, syntax colors, warnings...) is kept as is.
 //
 // Usage: node tools/make-v2.js   (rewrites themes/claude-{light,dark}-v2.json)
 
 const fs = require("fs");
 const path = require("path");
-const { rgbOf, alphaSuffix, toHsl, fromHsl, luminance, interpolate } = require("./lib/color");
+const { rgbOf, alphaSuffix, toHsl, fromHsl, luminance } = require("./lib/color");
 
 const THEMES_DIR = path.join(__dirname, "..", "themes");
 const PAIRS = [
@@ -21,18 +21,18 @@ const PAIRS = [
 const PALETTES = {
 	light: {
 		exact: {
-			"#faf9f5": "#fcfcfb", "#f5f4ed": "#f9f9f7", "#f0eee6": "#f0efec", "#e8e6dc": "#e7e6e1",
-			"#141413": "#0b0b0b", "#3d3d3a": "#383835", "#73726c": "#7b7974", "#1f1e1d": "#0b0b0b",
+			"#faf9f5": "#fcfcfc", "#f5f4ed": "#f9f9f9", "#f0eee6": "#efefef", "#e8e6dc": "#e6e6e6",
+			"#141413": "#0b0b0b", "#3d3d3a": "#383838", "#73726c": "#797979", "#1f1e1d": "#0b0b0b",
 			"#2c84db": "#256abf", "#1b67b2": "#184f95",
 			"#b53333": "#d03b3b", "#2f7613": "#009300", "#5645a1": "#7161e0",
 		},
 		// side bar background: the reference for the contrast of every other gray
-		chrome: ["#f5f4ed", "#f9f9f7"],
+		chrome: ["#f5f4ed", "#f9f9f9"],
 	},
 	dark: {
 		exact: {
-			"#262624": "#151515", "#1f1e1d": "#0b0b0b", "#30302e": "#20201f", "#141413": "#080808",
-			"#faf9f5": "#f0efec", "#dedcd1": "#e1e0d9", "#c2c0b6": "#c3c2b7", "#9c9a92": "#97958d", "#7b7974": "#7b7974",
+			"#262624": "#151515", "#1f1e1d": "#0b0b0b", "#30302e": "#202020", "#141413": "#080808",
+			"#faf9f5": "#efefef", "#dedcd1": "#e0e0e0", "#c2c0b6": "#c2c2c2", "#9c9a92": "#959595", "#7b7974": "#797979",
 			"#2c84db": "#5598e7", "#74abe2": "#9ec5f4",
 			"#dd5353": "#e66767", "#fe8181": "#f4abab", "#f48771": "#ec7e7e", "#b53333": "#d03b3b",
 			"#65bb30": "#0ca30c", "#8fd65a": "#91d68b", "#9b87f5": "#9085e9",
@@ -50,9 +50,9 @@ const SURFACES = [
 ];
 const surfaceOf = key => (SURFACES.find(([re]) => re.test(key)) || [, () => null])[1](key);
 
-// Saturation of the v2 gray scale (--cds-hsl-gray-*) as a function of lightness, both in %.
-const V2_GRAY_SATURATION = [[0, 0], [8.3, 0], [11.6, 1.7], [21.4, 2.75], [46.9, 2.9], [57.3, 4.6], [74.1, 9.1], [86.7, 11.8], [93.3, 11.8], [97.3, 14.3], [100, 14]];
-const v2Gray = l => fromHsl(50, interpolate(V2_GRAY_SATURATION, l), l);
+// The v2 gray scale (--cds-hsl-gray-*) is neutral: claude.ai overrides its former warm tint
+// (hue 50, saturation up to 14%) with saturation 0 when the page has no data-cds-theme.
+const v2Gray = l => fromHsl(0, 0, l);
 
 // v2 gray with the given luminance (binary search on lightness)
 function v2GrayWithLuminance(y) {

@@ -3,18 +3,18 @@
 Six VS Code color themes built from the default **Light 2026** and **Dark 2026** themes and recolored with the palettes of the **Claude** app (claude.ai / Claude Desktop):
 
 - **Claude Light V1** and **Claude Dark V1** use the "classic" claude.ai palette: ivory backgrounds and warm grays in the light theme, warm dark grays in the dark theme.
-- **Claude Light V2** and **Claude Dark V2** use the current claude.ai palette (v2), which is more neutral: barely warm off-whites in the light theme, near-black grays in the dark theme.
+- **Claude Light V2** and **Claude Dark V2** use the current claude.ai palette (v2), which is neutral: pure gray off-whites in the light theme, near-black grays in the dark theme.
 - **Claude HC Dark** and **Claude HC Light** are high contrast themes (see below).
 
 All of them share the clay accent (`#c6613f` / `#d97757`), also used for the active line number (and for the cursor in the light themes; the dark themes use a warm yellow `#ffe500` cursor, the one hue the syntax colors never use), and the `claude-chat-light` / `claude-chat-dark` syntax themes that claude.ai uses for code blocks, plus extra rules for Markdown, diffs, log files, `.env` keys, CSS values and variables, INI sections, SQL names and constants.
 
 | Surface | Light V1 | Light V2 | Dark V1 | Dark V2 |
 | --- | --- | --- | --- | --- |
-| Editor | `#faf9f5` | `#fcfcfb` | `#262624` | `#151515` |
-| Side bar, title bar, status bar, panels | `#f5f4ed` | `#f9f9f7` | `#1f1e1d` | `#0b0b0b` |
-| Menus, inputs, floating widgets | `#ffffff` | `#ffffff` | `#30302e` | `#20201f` |
-| Text | `#141413` | `#0b0b0b` | `#dedcd1` | `#e1e0d9` |
-| Secondary text | `#73726c` | `#7b7974` | `#9c9a92` | `#97958d` |
+| Editor | `#faf9f5` | `#fcfcfc` | `#262624` | `#151515` |
+| Side bar, title bar, status bar, panels | `#f5f4ed` | `#f9f9f9` | `#1f1e1d` | `#0b0b0b` |
+| Menus, inputs, floating widgets | `#ffffff` | `#ffffff` | `#30302e` | `#202020` |
+| Text | `#141413` | `#0b0b0b` | `#dedcd1` | `#e0e0e0` |
+| Secondary text | `#73726c` | `#797979` | `#9c9a92` | `#959595` |
 
 ### About the syntax colors
 
@@ -41,7 +41,7 @@ The syntax colors are the V1 ones, each pushed to at least **7:1** against the b
 
 ### V1 and V2
 
-The V2 themes are generated from the V1 themes: palette colors are mapped one to one, and every other gray is recomputed so that it keeps the same contrast ratio it has in V1 against the side bar (input placeholders: against the input background).
+The V2 themes are generated from the V1 themes: palette colors are mapped one to one, and every other gray is recomputed as a neutral gray (saturation 0, like claude.ai's v2 grays) that keeps the same contrast ratio it has in V1 against the side bar (input placeholders: against the input background).
 
 ### Removing the side bar and activity bar borders
 
@@ -54,15 +54,15 @@ Users who prefer no borders can remove them in their own `settings.json`, withou
 | Editor | `editor.border` | `surface.border` |
 | Panel | `modernPanel.border` | `surface.border` |
 
-The side bars have no key of their own, so removing their border means making `surface.border` transparent, which removes the editor and panel borders too. To keep those, set them back to the theme's `surface.border` (`#e2dfd6` Light V1, `#e5e4df` Light V2, `#383733` Dark V1, `#2c2b2a` Dark V2):
+The side bars have no key of their own, so removing their border means making `surface.border` transparent, which removes the editor and panel borders too. To keep those, set them back to the theme's `surface.border` (`#e2dfd6` Light V1, `#e4e4e4` Light V2, `#383733` Dark V1, `#2b2b2b` Dark V2):
 
 ```jsonc
 "workbench.colorCustomizations": {
     "[Claude Light V2]": {
         "modernActivityBar.border": "#00000000",
         "surface.border": "#00000000",
-        "editor.border": "#e5e4df",
-        "modernPanel.border": "#e5e4df"
+        "editor.border": "#e4e4e4",
+        "modernPanel.border": "#e4e4e4"
     }
 }
 ```
