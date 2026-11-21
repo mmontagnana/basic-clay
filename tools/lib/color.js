@@ -42,13 +42,4 @@ function contrast(foreground, background) {
 	return (a + 0.05) / (b + 0.05);
 }
 
-// Piecewise-linear interpolation over [[x, y], ...] points sorted by x.
-function interpolate(points, x) {
-	for (let i = 1; i < points.length; i++) {
-		const [x0, y0] = points[i - 1], [x1, y1] = points[i];
-		if (x <= x1) return y0 + ((y1 - y0) * (x - x0)) / (x1 - x0);
-	}
-	return points[points.length - 1][1];
-}
-
-module.exports = { rgbOf, alphaOf, alphaSuffix, toHsl, fromHsl, luminance, blend, contrast, interpolate };
+module.exports = { rgbOf, alphaOf, alphaSuffix, toHsl, fromHsl, luminance, blend, contrast };

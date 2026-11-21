@@ -48,8 +48,8 @@ const ACCEPTED = [
 ];
 
 const PAIRS = [
-	["claude-light-v1.json", "Light 2026"],
-	["claude-dark-v1.json", "Dark 2026"],
+	["claude-light.json", "Light 2026"],
+	["claude-dark.json", "Dark 2026"],
 	["claude-hc-light.json", "Default High Contrast Light"],
 	["claude-hc-dark.json", "Default High Contrast"],
 ];

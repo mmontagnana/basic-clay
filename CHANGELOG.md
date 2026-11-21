@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.4.0
+
+- One light/dark pair: the classic V1 themes (Claude Light V1, Claude Dark V1) are gone, and the V2 themes are now **Claude Light** and **Claude Dark** (`themes/claude-{light,dark}.json`). Settings that name the old themes (`workbench.colorTheme`, `workbench.preferredLightColorTheme`, `workbench.preferredDarkColorTheme`, `[Claude Light V2]` blocks in `workbench.colorCustomizations`) need the new names.
+- Claude Light and Claude Dark are edited directly: `npm run build:v2` (`tools/make-v2.js`) is gone. The high contrast themes are generated from them, so their terminal colors are now those of Claude Light/Dark.
+- `npm run audit` and `npm run diff-defaults` compare Light/Dark 2026 with Claude Light/Dark.
+
 ## 0.3.7
 
 - Dark V2: lighter surfaces, from claude.ai's new dark surfaces (`--cds-surface-*`): editor and Agents chat `#191919`, side bar, title bar, status bar, panels and Agents session list `#1f1f1f` (a shade lighter than the editor, as in claude.ai; it was `#0b0b0b`), menus, inputs and widgets `#303030`. Borders, hovers and selections are recomputed with the same contrast as before.

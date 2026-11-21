@@ -2,7 +2,7 @@
 //   - invalid JSON, or a manifest entry that does not match the theme file;
 //   - opaque values for color keys that VS Code requires to be transparent;
 //   - text and borders below a minimum contrast;
-//   - V2 and HC themes out of sync with their V1 source (run `npm run build:v2` / `npm run build:hc`).
+//   - HC themes out of sync with their source theme (run `npm run build:hc`).
 //
 // Usage: node tools/check.js [--update-transparency-list]
 //   --update-transparency-list  re-extracts from the installed VS Code the color keys
@@ -11,7 +11,6 @@
 const fs = require("fs");
 const path = require("path");
 const { alphaOf, contrast } = require("./lib/color");
-const { PAIRS, THEMES_DIR, generate, serialize } = require("./make-v2");
 const hc = require("./make-hc");
 const { findVSCodeApp } = require("./lib/vscode");
 
@@ -100,15 +99,10 @@ function check() {
 		}
 	}
 
-	for (const [from, to] of PAIRS) {
-		if (!themes[from] || !themes[to]) continue;
-		const expected = serialize(generate(themes[from]));
-		if (fs.readFileSync(path.join(THEMES_DIR, to), "utf8") !== expected) fail(to, `out of sync with ${from}: run "npm run build:v2"`);
-	}
 	for (const [from, to, spec] of hc.PAIRS) {
 		if (!themes[from] || !themes[to]) continue;
 		const expected = hc.serialize(hc.generate(themes[from], spec));
-		if (fs.readFileSync(path.join(THEMES_DIR, to), "utf8") !== expected) fail(to, `out of sync with ${from}: run "npm run build:hc"`);
+		if (fs.readFileSync(path.join(ROOT, "themes", to), "utf8") !== expected) fail(to, `out of sync with ${from}: run "npm run build:hc"`);
 	}
 
 	if (errors.length) {

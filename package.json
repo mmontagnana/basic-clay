@@ -1,8 +1,8 @@
 {
 	"name": "basic-theme",
 	"displayName": "Basic Theme",
-	"description": "Light 2026 and Dark 2026 recolored with the palettes of Claude (classic V1, current V2 and high contrast).",
-	"version": "0.3.7",
+	"description": "Light 2026 and Dark 2026 recolored with the palette of Claude, plus high contrast variants.",
+	"version": "0.4.0",
 	"publisher": "marcom",
 	"icon": "media/icon.png",
 	"private": true,
@@ -12,7 +12,6 @@
 		"url": "https://github.com/mmontagnana/basic-theme.git"
 	},
 	"scripts": {
-		"build:v2": "node tools/make-v2.js",
 		"build:hc": "node tools/make-hc.js",
 		"check": "node tools/check.js",
 		"audit": "node tools/audit-syntax.js",
@@ -28,28 +27,16 @@
 	"contributes": {
 		"themes": [
 			{
-				"id": "Claude Light V1",
-				"label": "Claude Light V1",
+				"id": "Claude Light",
+				"label": "Claude Light",
 				"uiTheme": "vs",
-				"path": "./themes/claude-light-v1.json"
+				"path": "./themes/claude-light.json"
 			},
 			{
-				"id": "Claude Dark V1",
-				"label": "Claude Dark V1",
+				"id": "Claude Dark",
+				"label": "Claude Dark",
 				"uiTheme": "vs-dark",
-				"path": "./themes/claude-dark-v1.json"
-			},
-			{
-				"id": "Claude Light V2",
-				"label": "Claude Light V2",
-				"uiTheme": "vs",
-				"path": "./themes/claude-light-v2.json"
-			},
-			{
-				"id": "Claude Dark V2",
-				"label": "Claude Dark V2",
-				"uiTheme": "vs-dark",
-				"path": "./themes/claude-dark-v2.json"
+				"path": "./themes/claude-dark.json"
 			},
 			{
 				"id": "Claude HC Dark",

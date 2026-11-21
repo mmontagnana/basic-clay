@@ -1,10 +1,10 @@
-// Generates the high contrast themes (Claude HC Dark / Claude HC Light) from the V1 themes.
+// Generates the high contrast themes (Claude HC Dark / Claude HC Light) from Claude Dark / Claude Light.
 //
 // High contrast themes are a different kind of theme for VS Code (uiTheme "hc-black" / "hc-light"):
 // it draws outlines instead of filled selections and hovers, removes shadows and borders every
 // part of the UI. Like VS Code's own HC themes, these set only a few UI colors (borders, focus,
 // selection, links and the cold defaults of the HC color registry) and leave the rest to the
-// HC defaults. Syntax and terminal colors come from V1, each syntax color pushed to at least
+// HC defaults. Syntax and terminal colors come from the Claude theme, each syntax color pushed to at least
 // 7:1 (WCAG AAA) against the background while keeping its hue.
 //
 // Usage: node tools/make-hc.js   (rewrites themes/claude-hc-{dark,light}.json)
@@ -30,7 +30,7 @@ function ensureContrast(color, background, min = MIN_CONTRAST) {
 
 const HC = {
 	dark: {
-		source: "claude-dark-v1.json", target: "claude-hc-dark.json", name: "Claude HC Dark",
+		source: "claude-dark.json", target: "claude-hc-dark.json", name: "Claude HC Dark",
 		background: "#000000",
 		colors: {
 			"editor.background": "#000000",
@@ -73,7 +73,7 @@ const HC = {
 		},
 	},
 	light: {
-		source: "claude-light-v1.json", target: "claude-hc-light.json", name: "Claude HC Light",
+		source: "claude-light.json", target: "claude-hc-light.json", name: "Claude HC Light",
 		background: "#ffffff",
 		colors: {
 			"editor.background": "#ffffff",
@@ -118,21 +118,21 @@ const HC = {
 	},
 };
 
-// V1 colors that carry over: terminal palette, bracket pairs and symbol icons (syntax-colored).
+// Colors of the Claude theme that carry over: terminal palette, bracket pairs and symbol icons (syntax-colored).
 const CARRIED = /^(terminal\.ansi|editorBracketHighlight\.foreground|symbolIcon\.)/;
 
-function generate(v1, spec) {
+function generate(source, spec) {
 	const colors = { ...spec.colors };
-	for (const [key, value] of Object.entries(v1.colors)) {
+	for (const [key, value] of Object.entries(source.colors)) {
 		if (!CARRIED.test(key) || key in colors) continue;
 		colors[key] = key.startsWith("terminal.ansi") ? value : ensureContrast(value, spec.background);
 	}
 	const sorted = Object.fromEntries(Object.keys(colors).sort((a, b) => a.localeCompare(b, "en")).map(k => [k, colors[k]]));
-	const tokenColors = v1.tokenColors.map(rule => rule.settings.foreground
+	const tokenColors = source.tokenColors.map(rule => rule.settings.foreground
 		? { ...rule, settings: { ...rule.settings, foreground: ensureContrast(rule.settings.foreground, spec.background) } }
 		: rule);
-	const semanticTokenColors = Object.fromEntries(Object.entries(v1.semanticTokenColors).map(([k, v]) => [k, ensureContrast(v, spec.background)]));
-	return { $schema: v1.$schema, name: spec.name, semanticHighlighting: true, semanticTokenColors, colors: sorted, tokenColors };
+	const semanticTokenColors = Object.fromEntries(Object.entries(source.semanticTokenColors).map(([k, v]) => [k, ensureContrast(v, spec.background)]));
+	return { $schema: source.$schema, name: spec.name, semanticHighlighting: true, semanticTokenColors, colors: sorted, tokenColors };
 }
 
 const PAIRS = Object.values(HC).map(spec => [spec.source, spec.target, spec]);
@@ -140,8 +140,8 @@ const serialize = theme => JSON.stringify(theme, null, "\t") + "\n";
 
 if (require.main === module) {
 	for (const [from, to, spec] of PAIRS) {
-		const v1 = JSON.parse(fs.readFileSync(path.join(THEMES_DIR, from), "utf8"));
-		fs.writeFileSync(path.join(THEMES_DIR, to), serialize(generate(v1, spec)));
+		const source = JSON.parse(fs.readFileSync(path.join(THEMES_DIR, from), "utf8"));
+		fs.writeFileSync(path.join(THEMES_DIR, to), serialize(generate(source, spec)));
 		console.log(`${from} -> ${to}`);
 	}
 }

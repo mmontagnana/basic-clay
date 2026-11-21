@@ -4,13 +4,13 @@
 // tools/default-themes.json is a snapshot of those themes (include chain resolved), taken from a given
 // VS Code version. The script compares the installed VS Code with it and lists the UI colors, token rules
 // and semantic token colors that were added, removed or changed, next to the value in the Claude theme.
-// It also lists the UI colors that Light/Dark 2026 set and the V1 themes do not: VS Code would fill them
+// It also lists the UI colors that Light/Dark 2026 set and Claude Light/Dark do not: VS Code would fill them
 // with its own defaults, outside the Claude palette.
 //
 // The snapshot also holds the color registry, the default of every color VS Code registers (see
 // lib/color-registry.js): colors that no theme sets, such as a new one in a release, get these defaults. The
 // script lists the colors that were added, removed or whose defaults changed, and marks with ✗ those whose
-// light or dark default is a fixed color the V1 theme does not set. Any of these findings makes it fail.
+// light or dark default is a fixed color the Claude theme does not set. Any of these findings makes it fail.
 //
 // Usage: node tools/diff-defaults.js [--update]
 //   --update  rewrites the snapshot from the installed VS Code (do it once the changes are dealt with).
@@ -25,8 +25,8 @@ const SNAPSHOT = path.join(__dirname, "default-themes.json");
 
 // [built-in theme, Claude theme that copies it]
 const PAIRS = [
-	["Light 2026", "claude-light-v1.json"],
-	["Dark 2026", "claude-dark-v1.json"],
+	["Light 2026", "claude-light.json"],
+	["Dark 2026", "claude-dark.json"],
 	["Default High Contrast Light", "claude-hc-light.json"],
 	["Default High Contrast", "claude-hc-dark.json"],
 ];
@@ -103,8 +103,8 @@ function main() {
 	changes += registry.changes;
 	missing += registry.missing;
 
-	if (changes) console.error(`\n${changes} change(s) in the built-in themes or the color registry: bring over to the V1 themes what applies, then run with --update.`);
-	if (missing) console.error(`\n${missing} color(s) set by Light/Dark 2026, or with a fixed default, but not by a V1 theme: add them (then npm run build:v2 / build:hc).`);
+	if (changes) console.error(`\n${changes} change(s) in the built-in themes or the color registry: bring over to the Claude themes what applies, then run with --update.`);
+	if (missing) console.error(`\n${missing} color(s) set by Light/Dark 2026, or with a fixed default, but not by Claude Light/Dark: add them (then npm run build:hc).`);
 	if (changes || missing) process.exit(1);
 }
 
@@ -114,7 +114,7 @@ function diffRegistry(before, current) {
 		console.log("\nColor registry: not in the snapshot, run with --update to add it");
 		return { changes: 0, missing: 0 };
 	}
-	const v1 = Object.fromEntries([["light", PAIRS[0]], ["dark", PAIRS[1]]].map(([type, [id, file]]) => [type, { id, file, colors: normalize(readJson(path.join(ROOT, "themes", file))).colors }]));
+	const base = Object.fromEntries([["light", PAIRS[0]], ["dark", PAIRS[1]]].map(([type, [id, file]]) => [type, { id, file, colors: normalize(readJson(path.join(ROOT, "themes", file))).colors }]));
 	const lines = [], marks = [];
 	for (const key of Object.keys({ ...before, ...after }).sort((a, b) => a.localeCompare(b))) {
 		const [a, b] = [before[key], after[key]];
@@ -122,15 +122,15 @@ function diffRegistry(before, current) {
 		const sign = !a ? "+" : !b ? "-" : "~";
 		const changed = TYPES.filter(type => sign !== "~" || JSON.stringify(a[type]) !== JSON.stringify(b[type]));
 		const values = changed.map(type => `${type} ${sign === "~" ? `${show(a[type])} → ${show(b[type])}` : show((a || b)[type])}`);
-		const claude = Object.values(v1).map(({ file, colors }) => `${file}: ${show(colors[key])}`);
+		const claude = Object.values(base).map(({ file, colors }) => `${file}: ${show(colors[key])}`);
 		lines.push(`  ${sign} ${key}: ${values.join(", ")}   (${claude.join(", ")})`);
 		if (!b) continue;
-		for (const [type, { id, file, colors }] of Object.entries(v1)) {
-			// Colors that Light/Dark 2026 set are already checked against the V1 themes above.
+		for (const [type, { id, file, colors }] of Object.entries(base)) {
+			// Colors that Light/Dark 2026 set are already checked against the Claude themes above.
 			if (changed.includes(type) && isFixed(b[type]) && !(key in colors) && !(key in current.themes[id].colors)) marks.push(`  ✗ ${key}: fixed ${type} default ${b[type]}, not set in ${file}`);
 		}
 	}
-	console.log(`\nColor registry: ${lines.length} change(s)` + (marks.length ? `, ${marks.length} fixed default(s) not set in a V1 theme` : ""));
+	console.log(`\nColor registry: ${lines.length} change(s)` + (marks.length ? `, ${marks.length} fixed default(s) not set in a Claude theme` : ""));
 	for (const line of [...lines, ...marks]) console.log(line);
 	return { changes: lines.length, missing: marks.length };
 }
