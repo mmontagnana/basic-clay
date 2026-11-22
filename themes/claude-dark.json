@@ -334,6 +334,7 @@
 		"scrollbarSlider.activeBackground": "#9a9a9a9c",
 		"scrollbarSlider.background": "#9a9a9a85",
 		"scrollbarSlider.hoverBackground": "#9a9a9a90",
+		"selection.background": "#82432bdd",
 		"settings.dropdownBackground": "#303030",
 		"settings.dropdownBorder": "#494949",
 		"settings.headerForeground": "#ffffff",

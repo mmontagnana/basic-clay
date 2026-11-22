@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.4.2
+
+- Claude Light: warm grays again, from the gray scale of anthropic.com (`--color-gray-*`) instead of claude.ai's neutral grays. Editor and Agents chat `#faf9f5` (the site's base color), side bar, activity bar, title bar, status bar, panels, tab bar and Agents session list `#f0eee6`, menus, widgets and inputs stay white, text `#141413`, secondary text `#73726c`, borders `#e8e6dc` / `#dedcd1`. Every other gray is the step of the site's scale closest in lightness.
+- Text selected outside the editor (the Agents chat, inputs) is clay, as in the editor (`selection.background`), instead of the macOS blue. Webviews such as the Markdown preview keep the system color: VS Code passes them no selection color.
+- 0.4.1 left the Agents session list at `#f9f9f9`, although its entry said otherwise; it now follows the side bar.
+
 ## 0.4.1
 
 - Claude Light: darker chrome, as the side bar of Claude Desktop looks on macOS: side bar, activity bar, title bar, status bar, panels, tab bar, Agents session list and peek views `#ececec` (were `#f9f9f9`). Borders, hovers and secondary text on them are recomputed with the same contrast as before (secondary text `#707070`, `surface.border` `#d8d8d8`); the editor, the Agents chat and widgets keep their colors.
