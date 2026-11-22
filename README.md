@@ -1,10 +1,11 @@
 # Basic Theme
 
-Four VS Code color themes built from the default **Light 2026** and **Dark 2026** themes and recolored with the palettes of **Anthropic** and the **Claude** app (claude.ai / Claude Desktop):
+Six VS Code color themes built from the default **Light 2026** and **Dark 2026** themes and recolored with the palettes of **Anthropic** and the **Claude** app (claude.ai / Claude Desktop), and of Google's **Gemini** app (gemini.google.com):
 
 - **Claude Light** uses the warm gray scale of anthropic.com (`--color-gray-*`): an ivory editor (`#faf9f5`, the site's base color), a darker ivory side bar and white inputs and menus.
 - **Claude Dark** uses the current claude.ai palette: neutral dark grays, with the side bar a shade lighter than the editor, as in claude.ai.
 - **Claude HC Dark** and **Claude HC Light** are high contrast themes (see below).
+- **Gemini Light** and **Gemini Dark** use the current gemini.google.com palette (see *Gemini* below).
 
 All of them share the clay accent (`#c6613f` / `#d97757`), also used for the active line number (and for the cursor in the light themes; the dark themes use a warm yellow `#ffe500` cursor, the one hue the syntax colors never use), and the `claude-chat-light` / `claude-chat-dark` syntax themes that claude.ai uses for code blocks, plus extra rules for Markdown, diffs, log files, `.env` keys, CSS values and variables, INI sections, SQL names and constants.
 
@@ -50,7 +51,7 @@ Users who prefer no borders can remove them in their own `settings.json`, withou
 | Editor | `editor.border` | `surface.border` |
 | Panel | `modernPanel.border` | `surface.border` |
 
-The side bars have no key of their own, so removing their border means making `surface.border` transparent, which removes the editor and panel borders too. To keep those, set them back to the theme's `surface.border` (`#dedcd1` in Claude Light, `#373737` in Claude Dark):
+The side bars have no key of their own, so removing their border means making `surface.border` transparent, which removes the editor and panel borders too. To keep those, set them back to the theme's `surface.border` (`#dedcd1` in Claude Light, `#373737` in Claude Dark, `#ececec` in Gemini Light, `#363636` in Gemini Dark):
 
 ```jsonc
 "workbench.colorCustomizations": {
@@ -76,20 +77,54 @@ In the **classic** layout, where the parts touch each other, `activityBar.border
 
 In both layouts the activity bar has the same background as the side bar, so without the border the two merge into one block; the side bar still stands apart from the editor, whose background is different.
 
+## Gemini
+
+**Gemini Light** and **Gemini Dark** follow gemini.google.com as of November 2026. The page is public (no sign-in needed) and its colors are CSS custom properties: the current "Luminous" interface (`--lumi-sys-color--*`, neutral grays) on top of Google's Material 3 tokens (`--gem-sys-color--*`, used for accents, links and selections). As in Gemini, the side bar is a shade *lighter* than the chat area, in both schemes.
+
+| Surface | Gemini Light | Gemini Dark |
+| --- | --- | --- |
+| Editor (Gemini's chat area) | `#faf9f9` | `#0f0f0f` |
+| Side bar, title bar, status bar, panels | `#ffffff` | `#1f1f1f` |
+| Menus, inputs, floating widgets | `#ffffff` | `#1f1f1f` |
+| Text | `#1f1f1f` | `#e3e3e3` |
+| Secondary text | `#737373` | `#9a9a9a` |
+| Accent (buttons, links, focus, cursor) | `#0b57d0` | `#a8c7fa` |
+| Selection | `#0b57d0` at 25% | `#36568d` |
+
+Gemini has no clay: Google's blue takes its place everywhere (in Gemini Dark buttons and badges are light blue with dark blue text, as Material 3 dark buttons). Errors, warnings and the terminal use Google's Material colors.
+
+### About the Gemini syntax colors
+
+Gemini highlights code with highlight.js and groups its classes into seven roles. The two themes take them from two sets that Gemini ships:
+
+| Role (highlight.js classes) | Gemini Light (classic) | Gemini Dark (Luminous) |
+| --- | --- | --- |
+| Keywords, types, CSS selectors | `#8430ce` | `#7372fe` |
+| Strings, inline code, inserted lines | `#188038` | `#7ed71e` |
+| Numbers, literals, attributes, JSON keys | `#b55908` | `#fb71f4` |
+| Class and function names (`title`) | `#996900` | `#ffbe00` |
+| Variables, tag names, deleted lines, list bullets | `#d93025` | `#3186ff` |
+| Built-ins, regexps, decorators, quotes (`meta`) | `#1967d2` | `#ff5e16` |
+| Comments | `#5f6368` | `#808080` |
+
+Gemini Dark uses the Luminous code colors (`--lumi-sys-color--code-*`) that gemini.google.com shows today. Luminous code blocks are dark in *both* schemes, so their colors (yellow, pink) are unreadable on a light editor: Gemini Light uses instead the classic code colors (`--bard-color-code-*`, Google's Material palette) that Gemini still ships for its light theme, with the same roles. Like Gemini, both leave parameters, operators, punctuation and template substitutions in the text color, and add the extra rules of the Claude themes (Markdown, diffs, log files, `.env` keys, CSS values, INI sections, SQL names) with the closest role.
+
+There are no Gemini high contrast themes yet.
+
 ## Structure
 
-- `themes/claude-{light,dark}.json`, `themes/claude-hc-{dark,light}.json`: the themes. Keys that are not listed fall back to the VS Code defaults, which are often derived from the colors that are set. Thanks to the `$schema` at the top of each file, VS Code autocompletes and documents every available color key while you edit.
+- `themes/claude-{light,dark}.json`, `themes/claude-hc-{dark,light}.json`, `themes/gemini-{light,dark}.json`: the themes. Keys that are not listed fall back to the VS Code defaults, which are often derived from the colors that are set. Thanks to the `$schema` at the top of each file, VS Code autocompletes and documents every available color key while you edit.
 - `package.json`: the extension manifest.
 - `media/icon.svg`: source of the extension icon; `media/icon.png` (128×128) is what the manifest uses.
 - `tools/`: maintenance scripts (Node.js, no dependencies), excluded from the packaged extension.
 
 ## Editing the themes
 
-Edit **Claude Light** and **Claude Dark**, then regenerate the high contrast themes and check everything:
+Edit **Claude Light**, **Claude Dark**, **Gemini Light** and **Gemini Dark** directly, then regenerate the high contrast themes (from the Claude themes) and check everything:
 
 ```sh
 npm run build:hc   # rewrites themes/claude-hc-*.json from Claude Light / Claude Dark
-npm run check      # validates all four themes
+npm run check      # validates all six themes
 ```
 
 `npm run check` fails when:
@@ -148,7 +183,7 @@ Finally bump `version` in `package.json`, add a `CHANGELOG.md` entry and build t
 
 ## Trying out changes
 
-Press <kbd>F5</kbd> (launch configuration *Run theme*): an *Extension Development Host* window opens with the extension loaded. There, run *Preferences: Color Theme* and pick one of the *Claude* themes. Changes to the theme files show up as soon as you save; after editing `package.json`, restart the debug session (<kbd>⇧⌘F5</kbd>).
+Press <kbd>F5</kbd> (launch configuration *Run theme*): an *Extension Development Host* window opens with the extension loaded. There, run *Preferences: Color Theme* and pick one of the *Claude* or *Gemini* themes. Changes to the theme files show up as soon as you save; after editing `package.json`, restart the debug session (<kbd>⇧⌘F5</kbd>).
 
 ## Installing
 

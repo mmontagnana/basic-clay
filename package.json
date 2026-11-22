@@ -1,8 +1,8 @@
 {
 	"name": "basic-theme",
 	"displayName": "Basic Theme",
-	"description": "Light 2026 and Dark 2026 recolored with the palettes of Anthropic and Claude, plus high contrast variants.",
-	"version": "0.4.3",
+	"description": "Light 2026 and Dark 2026 recolored with the palettes of Anthropic, Claude and Gemini, plus high contrast Claude variants.",
+	"version": "0.5.0",
 	"publisher": "marcom",
 	"icon": "media/icon.png",
 	"private": true,
@@ -37,6 +37,18 @@
 				"label": "Claude Dark",
 				"uiTheme": "vs-dark",
 				"path": "./themes/claude-dark.json"
+			},
+			{
+				"id": "Gemini Light",
+				"label": "Gemini Light",
+				"uiTheme": "vs",
+				"path": "./themes/gemini-light.json"
+			},
+			{
+				"id": "Gemini Dark",
+				"label": "Gemini Dark",
+				"uiTheme": "vs-dark",
+				"path": "./themes/gemini-dark.json"
 			},
 			{
 				"id": "Claude HC Dark",
