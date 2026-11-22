@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.4.3
+
+- Claude Dark: text selected outside the editor (the Agents chat, inputs) uses the softer clay of the unfocused editor selection (`#82432b60`): the full editor selection was too heavy on the dark chat. VS Code has a single color for these selections, focused or not.
+
 ## 0.4.2
 
 - Claude Light: warm grays again, from the gray scale of anthropic.com (`--color-gray-*`) instead of claude.ai's neutral grays. Editor and Agents chat `#faf9f5` (the site's base color), side bar, activity bar, title bar, status bar, panels, tab bar and Agents session list `#f0eee6`, menus, widgets and inputs stay white, text `#141413`, secondary text `#73726c`, borders `#e8e6dc` / `#dedcd1`. Every other gray is the step of the site's scale closest in lightness.
