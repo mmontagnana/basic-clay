@@ -4,10 +4,12 @@ Six VS Code color themes built from the default **Light 2026** and **Dark 2026**
 
 - **Claude Light** uses the warm gray scale of anthropic.com (`--color-gray-*`): an ivory editor (`#faf9f5`, the site's base color), a darker ivory side bar and white inputs and menus.
 - **Claude Dark** uses the current claude.ai palette: neutral dark grays, with the side bar a shade lighter than the editor, as in claude.ai.
-- **Claude HC Dark** and **Claude HC Light** are high contrast themes (see below).
-- **Gemini Light** and **Gemini Dark** use the current gemini.google.com palette (see *Gemini* below).
+- **Claude HC Dark** and **Claude HC Light** are high contrast themes.
+- **Gemini Light** and **Gemini Dark** use the current gemini.google.com palette.
 
-All of them share the clay accent (`#c6613f` / `#d97757`), also used for the active line number (and for the cursor in the light themes; the dark themes use a warm yellow `#ffe500` cursor, the one hue the syntax colors never use), and the `claude-chat-light` / `claude-chat-dark` syntax themes that claude.ai uses for code blocks, plus extra rules for Markdown, diffs, log files, `.env` keys, CSS values and variables, INI sections, SQL names and constants.
+## Claude
+
+**Claude Light** and **Claude Dark** share the clay accent (`#c6613f` / `#d97757`), also used for the active line number (and for the cursor in the light themes; the dark themes use a warm yellow `#ffe500` cursor, the one hue the syntax colors never use), and the `claude-chat-light` / `claude-chat-dark` syntax themes that claude.ai uses for code blocks, plus extra rules for Markdown, diffs, log files, `.env` keys, CSS values and variables, INI sections, SQL names and constants.
 
 | Surface | Claude Light | Claude Dark |
 | --- | --- | --- |
