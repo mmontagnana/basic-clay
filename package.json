@@ -2,7 +2,7 @@
 	"name": "basic-theme",
 	"displayName": "Basic Theme",
 	"description": "Light 2026 and Dark 2026 recolored with the palettes of Anthropic, Claude and Gemini, plus high contrast Claude variants.",
-	"version": "0.5.1",
+	"version": "0.5.2",
 	"publisher": "marcom",
 	"icon": "media/icon.png",
 	"private": true,

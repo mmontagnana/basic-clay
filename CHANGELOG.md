@@ -1,8 +1,9 @@
 # Changelog
 
-## 0.5.1
+## 0.5.2
 
-- Follows Light 2026 in VS Code 1.148: dividers between inactive tabs in the modern UI (`tab.divider`), `#d1cfc5` in Claude Light and `#dfdfdf` in Gemini Light, and a lighter connected tab strip in Claude Light (`editorGroupHeader.connectedTabsBackground` `#e8e6dc`, was `#dedcd1`).
+- Follows Light 2026 in VS Code 1.148: visible dividers between inactive tabs in the modern UI (`tab.divider`), `#d1cfc5` in Claude Light and `#dfdfdf` in Gemini Light, and a lighter connected tab strip in Claude Light (`editorGroupHeader.connectedTabsBackground` `#e8e6dc`, was `#dedcd1`).
+- The same dividers in the dark themes, where Dark 2026 does not set them and VS Code used `tab.border`, darker than the connected tab strip in Claude Dark and barely visible in Gemini Dark: `#5a5a5a` in Claude Dark and `#595959` in Gemini Dark, the color of their chat checkpoint separator.
 - `npm run diff-defaults` reads color defaults stored in a variable before their registration (such as the new `editorSuggestWidget.focusHighlightForeground`), which it showed as `?`.
 
 ## 0.5.0

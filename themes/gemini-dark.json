@@ -387,6 +387,7 @@
 		"tab.activeForeground": "#c4c7c5",
 		"tab.activeModifiedBorder": "#a8c7fa",
 		"tab.border": "#252525",
+		"tab.divider": "#595959",
 		"tab.hoverBackground": "#0f0f0f",
 		"tab.hoverForeground": "#c4c7c5",
 		"tab.inactiveBackground": "#1f1f1f",
