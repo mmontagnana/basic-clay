@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.5.1
+
+- Follows Light 2026 in VS Code 1.148: dividers between inactive tabs in the modern UI (`tab.divider`), `#d1cfc5` in Claude Light and `#dfdfdf` in Gemini Light, and a lighter connected tab strip in Claude Light (`editorGroupHeader.connectedTabsBackground` `#e8e6dc`, was `#dedcd1`).
+- `npm run diff-defaults` reads color defaults stored in a variable before their registration (such as the new `editorSuggestWidget.focusHighlightForeground`), which it showed as `?`.
+
 ## 0.5.0
 
 - New **Gemini Light** and **Gemini Dark** themes, from the current gemini.google.com palette ("Luminous" grays and Material 3 accents, read from the public page): editor `#faf9f9` / `#0f0f0f`, side bar and chrome a shade lighter (`#ffffff` / `#1f1f1f`), Google blue accent (`#0b57d0` / `#a8c7fa`) instead of clay, Material colors for errors, warnings and the terminal.

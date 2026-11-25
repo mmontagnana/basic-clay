@@ -1,5 +1,5 @@
 {
-	"vscode": "1.147.0",
+	"vscode": "1.148.0",
 	"themes": {
 		"Light 2026": {
 			"colors": {
@@ -14,6 +14,7 @@
 				"activityBarBadge.background": "#0069cc",
 				"activityBarBadge.foreground": "#ffffff",
 				"activityBarTop.activeBorder": "#000000",
+				"activityBarTop.inactiveForeground": "#606060",
 				"activityErrorBadge.background": "#ad0707",
 				"activityErrorBadge.foreground": "#ffffff",
 				"activityWarningBadge.background": "#f2c94c",
@@ -113,7 +114,7 @@
 				"editorCommentsWidget.rangeBackground": "#eef4fb",
 				"editorCursor.foreground": "#202020",
 				"editorGroup.border": "#e5e5e5",
-				"editorGroupHeader.connectedTabsBackground": "#eaeaea",
+				"editorGroupHeader.connectedTabsBackground": "#f0f0f3",
 				"editorGroupHeader.tabsBackground": "#fafafd",
 				"editorGroupHeader.tabsBorder": "#f0f1f2",
 				"editorGutter.addedBackground": "#587c0c",
@@ -310,6 +311,7 @@
 				"tab.activeBorderTop": "#000000",
 				"tab.activeForeground": "#202020",
 				"tab.border": "#f0f1f2",
+				"tab.divider": "#cecece",
 				"tab.hoverBackground": "#ffffff",
 				"tab.hoverForeground": "#202020",
 				"tab.inactiveBackground": "#fafafd",
@@ -3471,7 +3473,7 @@
 		"editorStickyScrollHover.background": {"light":"#f0f0f0","dark":"#2a2d2e","hcLight":"#0f4a85.transparent(0.1)","hcDark":null},
 		"editorSuggestWidget.background": {"light":"@editorWidget.background","dark":"@editorWidget.background","hcLight":"@editorWidget.background","hcDark":"@editorWidget.background"},
 		"editorSuggestWidget.border": {"light":"@editorWidget.border","dark":"@editorWidget.border","hcLight":"@editorWidget.border","hcDark":"@editorWidget.border"},
-		"editorSuggestWidget.focusHighlightForeground": {"light":"@list.focusHighlightForeground","dark":"@list.focusHighlightForeground","hcLight":"@editorSuggestWidget.selectedForeground","hcDark":"@editorSuggestWidget.selectedForeground"},
+		"editorSuggestWidget.focusHighlightForeground": {"light":"ifDefinedThenElse(@editorSuggestWidget.selectedBackground, @list.focusHighlightForeground, @quickInputList.focusHighlightForeground)","dark":"ifDefinedThenElse(@editorSuggestWidget.selectedBackground, @list.focusHighlightForeground, @quickInputList.focusHighlightForeground)","hcLight":"@editorSuggestWidget.selectedForeground","hcDark":"@editorSuggestWidget.selectedForeground"},
 		"editorSuggestWidget.focusOutline": {"light":"@contrastActiveBorder","dark":"@contrastActiveBorder","hcLight":"@contrastActiveBorder","hcDark":"@contrastActiveBorder"},
 		"editorSuggestWidget.foreground": {"light":"@editor.foreground","dark":"@editor.foreground","hcLight":"@editor.foreground","hcDark":"@editor.foreground"},
 		"editorSuggestWidget.highlightForeground": {"light":"@list.highlightForeground","dark":"@list.highlightForeground","hcLight":"@list.highlightForeground","hcDark":"@list.highlightForeground"},

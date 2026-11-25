@@ -22,7 +22,7 @@ const OPS = ["darken", "lighten", "transparent", "opaque", "oneOf", "lessPromine
 const NAMED = { white: "#ffffff", black: "#000000", transparent: "#00000000", red: "#ff0000", blue: "#0000ff", green: "#00ff00", cyan: "#00ffff", lightgrey: "#d3d3d3" };
 const NUMBER = /^\d*\.?\d+$/;
 
-// Reads one JS expression starting at i, up to the first "," or closing bracket at its own level.
+// Reads one JS expression starting at i, up to the first "," ";" or closing bracket at its own level.
 function readExpr(src, i) {
 	const start = i;
 	for (let depth = 0; i < src.length; i++) {
@@ -33,7 +33,7 @@ function readExpr(src, i) {
 		else if (")]}".includes(c)) {
 			if (!depth) break;
 			depth--;
-		} else if (c === "," && !depth) break;
+		} else if ((c === "," || c === ";") && !depth) break;
 	}
 	return [src.slice(start, i), i];
 }
