@@ -17,8 +17,9 @@ const { findVSCodeApp, readJson } = require("./vscode");
 
 const BUNDLES = ["vs/workbench/workbench.desktop.main.js", "vs/sessions/sessions.desktop.main.js"];
 const TYPES = ["light", "dark", "hcLight", "hcDark"];
-// ColorTransformType in src/vs/platform/theme/common/colorUtils.ts, in enum order
-const OPS = ["darken", "lighten", "transparent", "opaque", "oneOf", "lessProminent", "ifDefinedThenElse", "mix", "opacity"];
+// ColorTransformType in src/vs/platform/theme/common/colorUtils.ts, in enum order. The minified bundle keeps no
+// names: "themeColor" (1.149) is ours, for the value the theme sets, ignoring workbench.colorCustomizations.
+const OPS = ["darken", "lighten", "transparent", "opaque", "oneOf", "lessProminent", "ifDefinedThenElse", "mix", "opacity", "themeColor"];
 const NAMED = { white: "#ffffff", black: "#000000", transparent: "#00000000", red: "#ff0000", blue: "#0000ff", green: "#00ff00", cyan: "#00ffff", lightgrey: "#d3d3d3" };
 const NUMBER = /^\d*\.?\d+$/;
 

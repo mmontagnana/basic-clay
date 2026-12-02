@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.5.3
+
+- Follows VS Code 1.149: a hover color for the remote indicator in the status bar (`statusBarItem.remoteHoverBackground` / `remoteHoverForeground`), the button hover color of each theme, and in the dark themes a border around the current find match (`editor.findMatchBorder`), `#d97757` in Claude Dark and `#a8c7fa` in Gemini Dark.
+- The new banner of the Agents window for pull requests with failing checks (`agentsCIBanner.*`) uses the theme palette instead of VS Code's fixed orange: clay in the Claude themes, Google yellow in the Gemini themes.
+- `npm run diff-defaults` reads the new color transform of 1.149 (the value the theme sets, ignoring `workbench.colorCustomizations`).
+
 ## 0.5.2
 
 - Follows Light 2026 in VS Code 1.148: visible dividers between inactive tabs in the modern UI (`tab.divider`), `#d1cfc5` in Claude Light and `#dfdfdf` in Gemini Light, and a lighter connected tab strip in Claude Light (`editorGroupHeader.connectedTabsBackground` `#e8e6dc`, was `#dedcd1`).
@@ -12,25 +18,16 @@
 - Gemini syntax colors from the code blocks of gemini.google.com, with highlight.js's role grouping: Gemini Dark uses the current Luminous code colors, Gemini Light the classic light code colors that Gemini still ships (the Luminous ones are meant for a dark block in both schemes).
 - No high contrast variants for Gemini yet.
 
-## 0.4.3
-
-- Claude Dark: text selected outside the editor (the Agents chat, inputs) uses the softer clay of the unfocused editor selection (`#82432b60`). VS Code has a single color for these selections, focused or not.
-
 ## 0.4.2
 
 - Claude Light: warm grays from the gray scale of anthropic.com (`--color-gray-*`): editor and Agents chat `#faf9f5`, side bar, title bar, status bar, panels, tab bar and Agents session list `#f0eee6`, menus, widgets and inputs white, text `#141413`, secondary text `#73726c`, borders `#e8e6dc` / `#dedcd1`.
-- Text selected outside the editor (the Agents chat, inputs) is clay, as in the editor (`selection.background`), instead of the macOS blue. Webviews such as the Markdown preview keep the system color: VS Code passes them no selection color.
-
-## 0.4.1
-
-- Claude Light: darker neutral chrome (`#ececec`), replaced by the warm grays of 0.4.2.
+- Text selected outside the editor (the Agents chat, inputs) is clay, as in the editor (`selection.background`), instead of the macOS blue; Claude Dark uses the softer clay of its unfocused editor selection (`#82432b60`), since VS Code has a single color for these selections, focused or not. Webviews such as the Markdown preview keep the system color: VS Code passes them no selection color.
 
 ## 0.4.0
 
 - One light/dark pair: the classic V1 themes are gone, and the V2 themes are now **Claude Light** and **Claude Dark** (`themes/claude-{light,dark}.json`), edited directly. Settings that name the old themes (`workbench.colorTheme`, `workbench.preferredLightColorTheme`, `workbench.preferredDarkColorTheme`, `[Claude Light V2]` blocks in `workbench.colorCustomizations`) need the new names.
 - Claude Dark: neutral grays and claude.ai's new dark surfaces (`--cds-surface-*`): editor and Agents chat `#191919`, side bar, title bar, status bar, panels and Agents session list `#1f1f1f` (a shade lighter than the editor, as in claude.ai), menus, inputs and widgets `#303030`, text `#e0e0e0`, secondary text `#959595`.
 - The high contrast themes are generated from Claude Light/Dark, so their terminal colors are now those of Claude Light/Dark.
-- `npm run audit` and `npm run diff-defaults` compare Light/Dark 2026 with Claude Light/Dark.
 
 ## 0.3.5
 
@@ -84,16 +81,12 @@ TypeScript `const` declarations and class fields stay uncolored on purpose: the 
 
 - Extension icon: a light/dark circle on the clay accent (original artwork, source in `media/icon.svg`).
 
-## 0.2.1
-
-- Dark themes: cursor changed from clay to warm yellow `#ffe500`, which stays visible inside clay selections (contrast 2.4 → 5.9).
-
 ## 0.2.0
 
 - UI recolored with the claude.ai palette, in two pairs (the classic palette and the then new "v2" one, merged into a single pair in 0.4.0).
 - Syntax colors replaced with claude.ai's `claude-chat-light` / `claude-chat-dark` themes.
 - Explicit colors for the terminal, bracket pairs, modified tabs, errors/info, symbol icons and a few surfaces previously left to the VS Code defaults, and for 27 derived colors that were still cold or neutral (toolbar hover, keybinding labels, overview ruler, chat, diff, snippets).
-- Cursor and active line number use the clay accent (`#c6613f` light, `#d97757` dark) instead of red/yellow.
+- Cursor and active line number use the clay accent (`#c6613f` light, `#d97757` dark) instead of red/yellow, except the cursor of the dark themes: a warm yellow `#ffe500`, which stays visible inside clay selections.
 - `tools/`: `npm run check` validates JSON, manifest, transparency-required colors and contrast; `npm run package` checks before packaging.
 
 ## 0.1.0
