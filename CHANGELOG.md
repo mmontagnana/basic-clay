@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.5.4
+
+- The publisher is now `mmontagnana`, the GitHub account, instead of `marcom`, so the identifier is now `mmontagnana.basic-theme`. VS Code sees it as a different extension: uninstall `marcom.basic-theme`. Settings that select the themes by name (`workbench.colorTheme`, `workbench.preferredLightColorTheme`, `workbench.preferredDarkColorTheme`, `[Claude Light]` blocks in `workbench.colorCustomizations`) are unchanged.
+
 ## 0.5.3
 
 - Follows VS Code 1.149: a hover color for the remote indicator in the status bar (`statusBarItem.remoteHoverBackground` / `remoteHoverForeground`), the button hover color of each theme, and in the dark themes a border around the current find match (`editor.findMatchBorder`), `#d97757` in Claude Dark and `#a8c7fa` in Gemini Dark.
