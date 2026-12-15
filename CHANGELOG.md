@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.5.5
+
+- Follows VS Code 1.151, which fills the current find match in high contrast themes (`editor.findMatchBackground`) with the focus color at 60% and white or black text: in Claude HC Dark that gave white text on dark yellow at 3.5:1. The current match is now yellow `#ccb700` with black text in Claude HC Dark (10.3:1) and light clay `#c79282` with black text in Claude HC Light (7.9:1); the other matches keep VS Code's lighter fill.
+- `npm run check` checks the find match text of the high contrast themes at 7:1.
+
 ## 0.5.4
 
 - The publisher is now `mmontagnana`, the GitHub account, instead of `marcom`, so the identifier is now `mmontagnana.basic-theme`. VS Code sees it as a different extension: uninstall `marcom.basic-theme`. Settings that select the themes by name (`workbench.colorTheme`, `workbench.preferredLightColorTheme`, `workbench.preferredDarkColorTheme`, `[Claude Light]` blocks in `workbench.colorCustomizations`) are unchanged.

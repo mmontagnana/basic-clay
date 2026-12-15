@@ -1,5 +1,5 @@
 {
-	"vscode": "1.149.0",
+	"vscode": "1.151.0",
 	"themes": {
 		"Light 2026": {
 			"colors": {
@@ -526,10 +526,10 @@
 					"foreground": "#82071e"
 				},
 				"keyword": {
-					"foreground": "#0550ae"
+					"foreground": "#cf222e"
 				},
 				"keyword.control": {
-					"foreground": "#0550ae"
+					"foreground": "#af00db"
 				},
 				"keyword.control.anchor.regexp": {
 					"foreground": "#ee0000"
@@ -808,7 +808,7 @@
 					"foreground": "#0a3069"
 				},
 				"storage": {
-					"foreground": "#0550ae"
+					"foreground": "#cf222e"
 				},
 				"storage.modifier": {
 					"foreground": "#0000ff"
@@ -826,7 +826,7 @@
 					"foreground": "#000000"
 				},
 				"storage.type": {
-					"foreground": "#0550ae"
+					"foreground": "#cf222e"
 				},
 				"storage.type.annotation.groovy": {
 					"foreground": "#267f99"
@@ -1111,7 +1111,7 @@
 				"agentsNewSessionButton.foreground": "#bfbfbf",
 				"agentsNewSessionButton.hoverBackground": "#ffffff18",
 				"agentsPanel.background": "#191a1b",
-				"agentsPanel.border": "#2a2b2c",
+				"agentsPanel.border": "#242526",
 				"agentsPanel.foreground": "#bfbfbf",
 				"agentsUnreadBadge.background": "#307e9f",
 				"agentsUnreadBadge.foreground": "#ffffff",
@@ -1195,7 +1195,7 @@
 				"editorGroup.border": "#ffffff17",
 				"editorGroupHeader.connectedTabsBackground": "#202122",
 				"editorGroupHeader.tabsBackground": "#191a1b",
-				"editorGroupHeader.tabsBorder": "#2a2b2c",
+				"editorGroupHeader.tabsBorder": "#242526",
 				"editorGutter.addedBackground": "#72c892",
 				"editorGutter.background": "#121314",
 				"editorGutter.deletedBackground": "#f28772",
@@ -1369,7 +1369,7 @@
 				"statusBarItem.remoteForeground": "#ffffff",
 				"statusBarItem.remoteHoverBackground": "#2b718f",
 				"surface.background": "#191a1b",
-				"surface.border": "#2a2b2c",
+				"surface.border": "#242526",
 				"surface.foreground": "#bfbfbf",
 				"tab.activeBackground": "#121314",
 				"tab.activeBorder": "#121314",
@@ -1595,10 +1595,10 @@
 					"fontStyle": "italic"
 				},
 				"keyword": {
-					"foreground": "#569cd6"
+					"foreground": "#ff7b72"
 				},
 				"keyword.control": {
-					"foreground": "#569cd6"
+					"foreground": "#c586c0"
 				},
 				"keyword.control.anchor.regexp": {
 					"foreground": "#dcdcaa"
@@ -1877,7 +1877,7 @@
 					"foreground": "#a5d6ff"
 				},
 				"storage": {
-					"foreground": "#569cd6"
+					"foreground": "#ff7b72"
 				},
 				"storage.modifier": {
 					"foreground": "#569cd6"
@@ -1895,7 +1895,7 @@
 					"foreground": "#d4d4d4"
 				},
 				"storage.type": {
-					"foreground": "#569cd6"
+					"foreground": "#ff7b72"
 				},
 				"storage.type.annotation.groovy": {
 					"foreground": "#4ec9b0"
@@ -3291,12 +3291,12 @@
 		"editor.background": {"light":"#ffffff","dark":"#1e1e1e","hcLight":"#ffffff","hcDark":"#000000"},
 		"editor.border": {"light":"@surface.border","dark":"@surface.border","hcLight":"@surface.border","hcDark":"@surface.border"},
 		"editor.compositionBorder": {"light":"#000000","dark":"#ffffff","hcLight":"#000000","hcDark":"#ffffff"},
-		"editor.findMatchBackground": {"light":"#a8ac94","dark":"#515c6a","hcLight":null,"hcDark":null},
+		"editor.findMatchBackground": {"light":"#a8ac94","dark":"#515c6a","hcLight":"opaque(transparent(@contrastActiveBorder, 0.69), @editor.background)","hcDark":"opaque(transparent(@contrastActiveBorder, 0.6), @editor.background)"},
 		"editor.findMatchBorder": {"light":null,"dark":null,"hcLight":"@contrastActiveBorder","hcDark":"@contrastActiveBorder"},
-		"editor.findMatchForeground": {"light":null,"dark":null,"hcLight":null,"hcDark":null},
-		"editor.findMatchHighlightBackground": {"light":"#ea5c0055","dark":"#ea5c0055","hcLight":null,"hcDark":null},
+		"editor.findMatchForeground": {"light":null,"dark":null,"hcLight":"#000000","hcDark":"#ffffff"},
+		"editor.findMatchHighlightBackground": {"light":"#ea5c0055","dark":"#ea5c0055","hcLight":"transparent(@contrastActiveBorder, 0.35)","hcDark":"transparent(@contrastActiveBorder, 0.35)"},
 		"editor.findMatchHighlightBorder": {"light":null,"dark":null,"hcLight":"@contrastActiveBorder","hcDark":"@contrastActiveBorder"},
-		"editor.findMatchHighlightForeground": {"light":null,"dark":null,"hcLight":null,"hcDark":null},
+		"editor.findMatchHighlightForeground": {"light":null,"dark":null,"hcLight":"#000000","hcDark":"#ffffff"},
 		"editor.findRangeHighlightBackground": {"light":"#b4b4b44d","dark":"#3a3d4166","hcLight":null,"hcDark":null},
 		"editor.findRangeHighlightBorder": {"light":null,"dark":null,"hcLight":"transparent(@contrastActiveBorder, 0.4)","hcDark":"transparent(@contrastActiveBorder, 0.4)"},
 		"editor.focusedStackFrameHighlightBackground": {"light":"#cee7ce73","dark":"#7abd7a4d","hcLight":"#cee7ce73","hcDark":"#7abd7a4d"},
@@ -3756,6 +3756,7 @@
 		"panelTitle.activeBorder": {"light":"@panelTitle.activeForeground","dark":"@panelTitle.activeForeground","hcLight":"#b5200d","hcDark":"@contrastBorder"},
 		"panelTitle.activeForeground": {"light":"#424242","dark":"#e7e7e7","hcLight":"@editor.foreground","hcDark":"#ffffff"},
 		"panelTitle.border": {"light":null,"dark":null,"hcLight":"@panel.border","hcDark":"@panel.border"},
+		"panelTitle.connectedTabsBorder": {"light":null,"dark":null,"hcLight":null,"hcDark":null},
 		"panelTitle.inactiveForeground": {"light":"transparent(@panelTitle.activeForeground, 0.75)","dark":"transparent(@panelTitle.activeForeground, 0.6)","hcLight":"@editor.foreground","hcDark":"#ffffff"},
 		"panelTitleBadge.background": {"light":"@activityBarBadge.background","dark":"@activityBarBadge.background","hcLight":"@activityBarBadge.background","hcDark":"@activityBarBadge.background"},
 		"panelTitleBadge.foreground": {"light":"@activityBarBadge.foreground","dark":"@activityBarBadge.foreground","hcLight":"@activityBarBadge.foreground","hcDark":"@activityBarBadge.foreground"},
@@ -3858,6 +3859,7 @@
 		"sideBarStickyScroll.shadow": {"light":"@scrollbar.shadow","dark":"@scrollbar.shadow","hcLight":"@scrollbar.shadow","hcDark":"@scrollbar.shadow"},
 		"sideBarTitle.background": {"light":"@sideBar.background","dark":"@sideBar.background","hcLight":"@sideBar.background","hcDark":"@sideBar.background"},
 		"sideBarTitle.border": {"light":null,"dark":null,"hcLight":"@sideBar.border","hcDark":"@sideBar.border"},
+		"sideBarTitle.connectedTabsBorder": {"light":null,"dark":null,"hcLight":null,"hcDark":null},
 		"sideBarTitle.foreground": {"light":"@sideBar.foreground","dark":"@sideBar.foreground","hcLight":"@sideBar.foreground","hcDark":"@sideBar.foreground"},
 		"sideBySideEditor.horizontalBorder": {"light":"@editorGroup.border","dark":"@editorGroup.border","hcLight":"@editorGroup.border","hcDark":"@editorGroup.border"},
 		"sideBySideEditor.verticalBorder": {"light":"@editorGroup.border","dark":"@editorGroup.border","hcLight":"@editorGroup.border","hcDark":"@editorGroup.border"},

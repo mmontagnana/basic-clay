@@ -43,6 +43,7 @@ const HC_CONTRAST_RULES = [
 	["contrastBorder", "editor.background", 3],
 	["focusBorder", "editor.background", 3],
 	["editor.selectionForeground", "editor.selectionBackground", 4.5],
+	["editor.findMatchForeground", "editor.findMatchBackground", 7],
 ];
 
 function updateTransparencyList() {

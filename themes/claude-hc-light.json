@@ -18,6 +18,8 @@
 		"contrastActiveBorder": "#a14a2f",
 		"contrastBorder": "#3d3d3a",
 		"editor.background": "#ffffff",
+		"editor.findMatchBackground": "#c79282",
+		"editor.findMatchForeground": "#000000",
 		"editor.foreground": "#141413",
 		"editor.selectionBackground": "#8f3f25",
 		"editor.selectionForeground": "#ffffff",

@@ -13,7 +13,6 @@
 	"diffEditor.removedLineBackground",
 	"diffEditor.removedTextBackground",
 	"editor.findMatchHighlightBackground",
-	"editor.findMatchHighlightForeground",
 	"editor.findRangeHighlightBackground",
 	"editor.findRangeHighlightBorder",
 	"editor.foldBackground",

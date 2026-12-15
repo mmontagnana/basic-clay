@@ -15,6 +15,8 @@
 		"contrastActiveBorder": "#ffe500",
 		"contrastBorder": "#d97757",
 		"editor.background": "#000000",
+		"editor.findMatchBackground": "#ccb700",
+		"editor.findMatchForeground": "#000000",
 		"editor.foreground": "#faf9f5",
 		"editor.hoverHighlightBackground": "#d9775726",
 		"editor.selectionBackground": "#d97757",
