@@ -1,6 +1,7 @@
 // Checks the themes for the mistakes that are easy to make by hand:
 //   - invalid JSON, or a manifest entry that does not match the theme file;
 //   - opaque values for color keys that VS Code requires to be transparent;
+//   - malformed colors;
 //   - text, borders and syntax colors below a minimum contrast.
 //
 // Usage: node tools/check.js [--update-transparency-list]
@@ -9,7 +10,7 @@
 
 const fs = require("fs");
 const path = require("path");
-const { alphaOf, contrast } = require("./lib/color");
+const { alphaOf, blend, contrast } = require("./lib/color");
 const { findVSCodeApp } = require("./lib/vscode");
 
 const ROOT = path.join(__dirname, "..");
@@ -23,9 +24,24 @@ const CONTRAST_RULES = [
 	["editorLineNumber.foreground", "editor.background", 4],
 	["editorLineNumber.activeForeground", "editor.background", 3.5],
 	["tab.inactiveForeground", "tab.inactiveBackground", 4],
+	// Dimmer on purpose, as in Light/Dark 2026
+	["tab.unfocusedInactiveForeground", "tab.unfocusedInactiveBackground", 3.4],
 	["statusBar.foreground", "statusBar.background", 4],
 	["textLink.foreground", "editor.background", 4.5],
 	["button.foreground", "button.background", 4],
+	["button.foreground", "button.hoverBackground", 4],
+	["extensionButton.prominentForeground", "extensionButton.prominentHoverBackground", 4],
+	["agentsCIBanner.buttonForeground", "agentsCIBanner.buttonHoverBackground", 4],
+	["statusBar.debuggingForeground", "statusBar.debuggingBackground", 4],
+	["statusBarItem.errorHoverForeground", "statusBarItem.errorHoverBackground", 4],
+	["statusBarItem.prominentForeground", "statusBarItem.prominentBackground", 4],
+	["statusBarItem.remoteHoverForeground", "statusBarItem.remoteHoverBackground", 4],
+	["gitDecoration.addedResourceForeground", "sideBar.background", 4],
+	["gitDecoration.renamedResourceForeground", "sideBar.background", 4],
+	["gitDecoration.untrackedResourceForeground", "sideBar.background", 4],
+	["gitDecoration.modifiedResourceForeground", "sideBar.background", 4],
+	["gitDecoration.deletedResourceForeground", "sideBar.background", 4],
+	["activityErrorBadge.foreground", "activityErrorBadge.background", 4],
 	["badge.foreground", "badge.background", 4],
 	["input.placeholderForeground", "input.background", 3],
 	["sideBar.border", "sideBar.background", 1.05],
@@ -33,6 +49,9 @@ const CONTRAST_RULES = [
 	["widget.border", "editorWidget.background", 1.1],
 ];
 const MIN_SYNTAX_CONTRAST = 4;
+// Syntax colors are checked on the editor and on the added and removed lines of a diff.
+const DIFF_LINES = ["diffEditor.insertedLineBackground", "diffEditor.removedLineBackground"];
+const HEX = /^#([0-9a-fA-F]{6}|[0-9a-fA-F]{8})$/;
 
 function updateTransparencyList() {
 	const source = fs.readFileSync(path.join(findVSCodeApp(), "out", "vs", "workbench", "workbench.desktop.main.js"), "utf8");
@@ -68,7 +87,7 @@ function check() {
 
 		const colors = theme.colors;
 		for (const [key, value] of Object.entries(colors)) {
-			if (!/^#([0-9a-fA-F]{6}|[0-9a-fA-F]{8})$/.test(value)) fail(file, `${key}: invalid color "${value}"`);
+			if (!HEX.test(value)) fail(file, `${key}: invalid color "${value}"`);
 		}
 		for (const key of needsTransparency) {
 			if (colors[key] && alphaOf(colors[key]) === 1) fail(file, `${key} must be transparent (VS Code: "it will obscure content"), found ${colors[key]}`);
@@ -78,11 +97,23 @@ function check() {
 			const ratio = contrast(colors[fg], colors[bg]);
 			if (ratio < min) fail(file, `${fg} on ${bg}: contrast ${ratio.toFixed(2)} < ${min}`);
 		}
-		for (const rule of theme.tokenColors) {
-			const fg = rule.settings.foreground;
-			if (!fg) continue;
-			const ratio = contrast(fg, colors["editor.background"]);
-			if (ratio < MIN_SYNTAX_CONTRAST) fail(file, `syntax ${[].concat(rule.scope).join(", ")}: contrast ${ratio.toFixed(2)} < ${MIN_SYNTAX_CONTRAST}`);
+		const editor = colors["editor.background"];
+		const surfaces = [["editor.background", editor]];
+		for (const key of DIFF_LINES) {
+			if (colors[key]) surfaces.push([key, blend(colors[key], editor)]);
+			else fail(file, `missing ${key}: VS Code's default is a fixed color`);
+		}
+		const syntax = [
+			...theme.tokenColors.map(rule => [[].concat(rule.scope).join(", "), rule.settings.foreground]),
+			...Object.entries(theme.semanticTokenColors || {}).map(([token, style]) => [`semantic ${token}`, typeof style === "string" ? style : style.foreground]),
+		];
+		for (const [name, fg] of syntax) {
+			if (fg === undefined) continue;
+			if (!HEX.test(fg)) { fail(file, `syntax ${name}: invalid color "${fg}"`); continue; }
+			for (const [key, background] of surfaces) {
+				const ratio = contrast(fg, background);
+				if (ratio < MIN_SYNTAX_CONTRAST) fail(file, `syntax ${name} on ${key}: contrast ${ratio.toFixed(2)} < ${MIN_SYNTAX_CONTRAST}`);
+			}
 		}
 	}
 

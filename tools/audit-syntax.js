@@ -13,7 +13,7 @@ const fs = require("fs");
 const os = require("os");
 const path = require("path");
 const { toHsl } = require("./lib/color");
-const { findVSCodeApp, userExtensionsDir, readJson, vscodeVersion, loadDefaultTheme } = require("./lib/vscode");
+const { findVSCodeApp, userExtensionsDir, readJson, loadDefaultTheme } = require("./lib/vscode");
 
 const ROOT = path.join(__dirname, "..");
 const SAMPLES_DIR = path.join(__dirname, "audit-samples");
@@ -62,19 +62,18 @@ function readAsar(archive) {
 }
 
 function loadEngine() {
-	const version = vscodeVersion(VSCODE_APP);
-	const cache = path.join(os.tmpdir(), "basic-clay-audit", `vscode-${version}`);
+	// A new folder at every run: one with a known name, in a shared temp folder, could hold someone else's code.
+	const folder = fs.mkdtempSync(path.join(os.tmpdir(), "basic-clay-audit-"));
+	process.on("exit", () => fs.rmSync(folder, { recursive: true, force: true }));
 	const files = ["vscode-textmate/release/main.js", "vscode-oniguruma/release/main.js"];
-	if (!files.every(f => fs.existsSync(path.join(cache, f)))) {
-		const read = readAsar(path.join(VSCODE_APP, "node_modules.asar"));
-		for (const f of files) {
-			fs.mkdirSync(path.dirname(path.join(cache, f)), { recursive: true });
-			fs.writeFileSync(path.join(cache, f), read(f));
-		}
+	const read = readAsar(path.join(VSCODE_APP, "node_modules.asar"));
+	for (const f of files) {
+		fs.mkdirSync(path.dirname(path.join(folder, f)), { recursive: true });
+		fs.writeFileSync(path.join(folder, f), read(f));
 	}
 	return {
-		vsctm: require(path.join(cache, files[0])),
-		oniguruma: require(path.join(cache, files[1])),
+		vsctm: require(path.join(folder, files[0])),
+		oniguruma: require(path.join(folder, files[1])),
 		wasm: fs.readFileSync(path.join(VSCODE_APP, "node_modules.asar.unpacked/vscode-oniguruma/release/onig.wasm")),
 	};
 }

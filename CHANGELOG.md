@@ -1,5 +1,15 @@
 # Changelog
 
+## 0.7.2
+
+Easier to read:
+
+- Diffs in Basic Clay Light: added and removed lines have a light tint of the theme's green and red, instead of VS Code's olive and strong red, and the code on them stays readable.
+- New files in Basic Clay Light have a darker green name in the Explorer and in Source Control (`#007100`, was `#009300`).
+- Basic Clay Dark: the status bar while debugging and its prominent items are a darker clay (`#c6613f`), and buttons turn darker, not lighter, under the mouse (`#b4583a`), so that their white text stands out. Prominent items are solid clay in Basic Clay Light too.
+- White text on an error item of the status bar under the mouse (Basic Clay Light) and on the labels of the Source Control graph (Basic Clay Dark), and a darker red for the error badge in Basic Clay Dark.
+- The inactive tabs of an editor group without focus are less faded in both themes.
+
 ## 0.7.1
 
 - Basic Clay Light: in the classic UI, the line above the active tab and the one under the active panel title are clay `#c6613f`, as in Basic Clay Dark, instead of near black.

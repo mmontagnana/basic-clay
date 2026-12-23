@@ -46,7 +46,8 @@ To follow the system, light by day and dark by night, add this to your
 - **Code** in vivid colors on a quiet background, with rules of their own for
   Markdown, CSS, SQL, shell scripts, `.env` and INI files, diffs and logs.
 - **Contrast** is checked at every version: at least 7:1 for the editor's
-  text, 4:1 for every syntax color, comments included.
+  text, 4:1 for every syntax color, comments included, in the editor and on the
+  added and removed lines of a diff.
 
 They start from VS Code's own Light 2026 and Dark 2026, and follow what changes
 in those from one release to the next.

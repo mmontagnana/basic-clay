@@ -1,6 +1,6 @@
 # Working on Basic Clay
 
-The local folder may still be called `basic-theme`: up to 0.6.0 the extension was Basic Theme, and its themes were named after Claude. Versions up to 0.5.5 also had two Gemini themes and two high contrast themes: they are in the `v0.5.5` tag.
+Up to 0.6.0 the extension was called Basic Theme, and its themes were named after Claude. Versions up to 0.5.5 also had two Gemini themes and two high contrast themes: they are in the `v0.5.5` tag.
 
 ## Where the colors come from
 
@@ -76,7 +76,9 @@ In both layouts the activity bar has the same background as the side bar, so wit
 - `themes/basic-clay-{light,dark}.json`: the themes. Keys that are not listed fall back to the VS Code defaults, which are often derived from the colors that are set. Thanks to the `$schema` at the top of each file, VS Code autocompletes and documents every available color key while you edit.
 - `package.json`: the extension manifest.
 - `media/icon.svg`: source of the extension icon; `media/icon.png` (128×128) is what the manifest uses.
-- `tools/`: maintenance scripts (Node.js, no dependencies), excluded from the packaged extension.
+- `images/`: the README's pictures.
+- `tools/`: maintenance scripts, excluded from the packaged extension. They need only Node.js, but for `tools/publish.js`, which uses `vsce` (`npm ci` installs it), and `tools/readme/screenshots.py` (see *The README's pictures*).
+- `.github/workflows/`: the checks on every push, and the publishing of a version.
 
 ## Editing the themes
 
@@ -89,8 +91,9 @@ npm run check
 `npm run check` fails when:
 
 - a theme is not valid JSON, or does not match its entry in `package.json`;
+- a color is not written as `#rrggbb` or `#rrggbbaa`;
 - a color that VS Code requires to be transparent is opaque (the "This color must be transparent or it will obscure content" warning);
-- text, borders or syntax colors fall below a minimum contrast ratio.
+- text, borders or syntax colors fall below a minimum contrast ratio (syntax colors on the added and removed lines of a diff too).
 
 To compare the syntax colors with VS Code's Light/Dark 2026, token by token:
 
@@ -114,9 +117,9 @@ Bring over what applies to Basic Clay Light/Dark, then run `npm run diff-default
 
 The list of colors that must be transparent is in `tools/needs-transparency.json`. After a VS Code update, refresh it from the installed app with `node tools/check.js --update-transparency-list`.
 
-The tools work on macOS, Windows and Linux. The ones that read VS Code's internals (`npm run audit`, `npm run diff-defaults` and `--update-transparency-list`) look for VS Code in the standard install locations, then through the `code` command on the PATH; if yours is elsewhere, set `VSCODE_APP` to its `resources/app` folder (and `VSCODE_EXTENSIONS` for a non-standard extensions folder).
+The tools work on macOS, Windows and Linux, but for the README's pictures (macOS only). The ones that read VS Code's internals (`npm run audit`, `npm run diff-defaults` and `--update-transparency-list`) look for VS Code in the standard install locations, then through the `code` command on the PATH; if yours is elsewhere, set `VSCODE_APP` to its `resources/app` folder (and `VSCODE_EXTENSIONS` for a non-standard extensions folder).
 
-Theme files must keep the `.json` extension: VS Code parses any other extension (including `.jsonc`) as a TextMate XML theme. Comments and trailing commas are allowed anyway.
+Theme files must keep the `.json` extension: VS Code parses any other extension (including `.jsonc`) as a TextMate XML theme. VS Code would accept comments and trailing commas in them, `npm run check` does not.
 
 ## After a VS Code update
 
