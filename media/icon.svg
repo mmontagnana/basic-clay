@@ -1,5 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="128" height="128" viewBox="0 0 128 128">
-	<!-- Basic Theme icon: a light/dark circle on the clay accent. Original artwork, not the Claude logo. -->
+	<!-- Basic Clay icon: a light/dark circle on the clay accent. Original artwork, not the Claude logo. -->
 	<rect width="128" height="128" rx="22" fill="#d97757"/>
 	<circle cx="64" cy="64" r="38" fill="#faf9f5"/>
 	<path d="M64 26 a38 38 0 0 1 0 76 z" fill="#262624"/>

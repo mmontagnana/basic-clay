@@ -1,9 +1,9 @@
-// Compares the syntax colors of the Claude themes with VS Code's Light/Dark 2026,
+// Compares the syntax colors of the Basic Clay themes with VS Code's Light/Dark 2026,
 // token by token.
 //
 // It tokenizes the files in tools/audit-samples/ with VS Code's own TextMate engine and grammars
 // (vscode-textmate + vscode-oniguruma, extracted from the installed app, see lib/vscode.js) and reports the tokens
-// that the default theme colors (or makes bold/italic) while the Claude theme leaves them as plain text, or gives
+// that the default theme colors (or makes bold/italic) while the Basic Clay theme leaves them as plain text, or gives
 // them the string color of their context although the default theme sets them apart from strings.
 // Cases listed in ACCEPTED were left uncolored on purpose; any other finding makes the script fail.
 //
@@ -27,7 +27,7 @@ const SAMPLES = {
 	"Makefile": "source.makefile", "sample.ps1": "source.powershell", "sample.html": "text.html.basic", "sample.env": "source.dotenv",
 };
 
-// Scope prefixes deliberately left uncolored: the Claude syntax does not color variables.
+// Scope prefixes deliberately left uncolored: the syntax of claude.ai does not color variables.
 const ACCEPTED = [
 	"variable.other.constant", // JS/TS const declarations, Math.PI, JSON
 	"variable.object.property", // TS class fields
@@ -38,8 +38,8 @@ const ACCEPTED = [
 ];
 
 const PAIRS = [
-	["claude-light.json", "Light 2026"],
-	["claude-dark.json", "Dark 2026"],
+	["basic-clay-light.json", "Light 2026"],
+	["basic-clay-dark.json", "Dark 2026"],
 ];
 
 // --- minimal asar reader (the format is a JSON header followed by the file contents) ---
@@ -63,7 +63,7 @@ function readAsar(archive) {
 
 function loadEngine() {
 	const version = vscodeVersion(VSCODE_APP);
-	const cache = path.join(os.tmpdir(), "basic-theme-audit", `vscode-${version}`);
+	const cache = path.join(os.tmpdir(), "basic-clay-audit", `vscode-${version}`);
 	const files = ["vscode-textmate/release/main.js", "vscode-oniguruma/release/main.js"];
 	if (!files.every(f => fs.existsSync(path.join(cache, f)))) {
 		const read = readAsar(path.join(VSCODE_APP, "node_modules.asar"));
@@ -159,7 +159,7 @@ async function main() {
 			a.forEach((ref, i) => {
 				const ours = b[i];
 				const colored = ref.foreground !== themes[0].foreground.toLowerCase() && toHsl(ref.foreground).s >= 20;
-				// A token the default theme sets apart from strings but that, in the Claude theme, inherits the string
+				// A token the default theme sets apart from strings but that, in the Basic Clay theme, inherits the string
 				// color of its context (e.g. shell options inside command arguments) is lost as well.
 				const merged = colored && !/^(string|punctuation\.definition\.string)/.test(ref.scope)
 					&& ref.foreground !== strings[0] && ours.foreground === strings[1];
@@ -178,7 +178,7 @@ async function main() {
 		if (showAll) for (const f of accepted) console.log(`  · ${f.scope}  ${[...f.texts].slice(0, 5).join(" ")}`);
 	}
 	if (unexpected) {
-		console.error(`\n${unexpected} token kind(s) colored by the default theme but plain (or string-colored) in a Claude theme: add a rule, or list them in ACCEPTED.`);
+		console.error(`\n${unexpected} token kind(s) colored by the default theme but plain (or string-colored) in a Basic Clay theme: add a rule, or list them in ACCEPTED.`);
 		process.exit(1);
 	}
 }

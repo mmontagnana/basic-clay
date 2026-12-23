@@ -1,16 +1,16 @@
-// Tracks, across VS Code releases, the built-in themes the Claude themes are based on:
+// Tracks, across VS Code releases, the built-in themes the Basic Clay themes are based on:
 // Light/Dark 2026.
 //
 // tools/default-themes.json is a snapshot of those themes (include chain resolved), taken from a given
 // VS Code version. The script compares the installed VS Code with it and lists the UI colors, token rules
-// and semantic token colors that were added, removed or changed, next to the value in the Claude theme.
-// It also lists the UI colors that Light/Dark 2026 set and Claude Light/Dark do not: VS Code would fill them
+// and semantic token colors that were added, removed or changed, next to the value in the Basic Clay theme.
+// It also lists the UI colors that Light/Dark 2026 set and Basic Clay Light/Dark do not: VS Code would fill them
 // with its own defaults, outside the Claude palette.
 //
 // The snapshot also holds the color registry, the default of every color VS Code registers (see
 // lib/color-registry.js): colors that no theme sets, such as a new one in a release, get these defaults. The
 // script lists the colors that were added, removed or whose defaults changed, and marks with ✗ those whose
-// light or dark default is a fixed color the Claude theme does not set. Any of these findings makes it fail.
+// light or dark default is a fixed color the Basic Clay theme does not set. Any of these findings makes it fail.
 //
 // Usage: node tools/diff-defaults.js [--update]
 //   --update  rewrites the snapshot from the installed VS Code (do it once the changes are dealt with).
@@ -23,10 +23,10 @@ const { TYPES, loadColorRegistry, isFixed } = require("./lib/color-registry");
 const ROOT = path.join(__dirname, "..");
 const SNAPSHOT = path.join(__dirname, "default-themes.json");
 
-// [built-in theme, Claude theme that copies it]
+// [built-in theme, Basic Clay theme that copies it]
 const PAIRS = [
-	["Light 2026", "claude-light.json"],
-	["Dark 2026", "claude-dark.json"],
+	["Light 2026", "basic-clay-light.json"],
+	["Dark 2026", "basic-clay-dark.json"],
 ];
 
 const lower = value => typeof value === "string" ? value.toLowerCase()
@@ -100,8 +100,8 @@ function main() {
 	changes += registry.changes;
 	missing += registry.missing;
 
-	if (changes) console.error(`\n${changes} change(s) in the built-in themes or the color registry: bring over to the Claude themes what applies, then run with --update.`);
-	if (missing) console.error(`\n${missing} color(s) set by Light/Dark 2026, or with a fixed default, but not by Claude Light/Dark: add them.`);
+	if (changes) console.error(`\n${changes} change(s) in the built-in themes or the color registry: bring over to the Basic Clay themes what applies, then run with --update.`);
+	if (missing) console.error(`\n${missing} color(s) set by Light/Dark 2026, or with a fixed default, but not by Basic Clay Light/Dark: add them.`);
 	if (changes || missing) process.exit(1);
 }
 
@@ -123,11 +123,11 @@ function diffRegistry(before, current) {
 		lines.push(`  ${sign} ${key}: ${values.join(", ")}   (${claude.join(", ")})`);
 		if (!b) continue;
 		for (const [type, { id, file, colors }] of Object.entries(base)) {
-			// Colors that Light/Dark 2026 set are already checked against the Claude themes above.
+			// Colors that Light/Dark 2026 set are already checked against the Basic Clay themes above.
 			if (changed.includes(type) && isFixed(b[type]) && !(key in colors) && !(key in current.themes[id].colors)) marks.push(`  ✗ ${key}: fixed ${type} default ${b[type]}, not set in ${file}`);
 		}
 	}
-	console.log(`\nColor registry: ${lines.length} change(s)` + (marks.length ? `, ${marks.length} fixed default(s) not set in a Claude theme` : ""));
+	console.log(`\nColor registry: ${lines.length} change(s)` + (marks.length ? `, ${marks.length} fixed default(s) not set in a Basic Clay theme` : ""));
 	for (const line of [...lines, ...marks]) console.log(line);
 	return { changes: lines.length, missing: marks.length };
 }

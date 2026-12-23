@@ -1,6 +1,6 @@
 {
 	"$schema": "vscode://schemas/color-theme",
-	"name": "Claude Light",
+	"name": "Basic Clay Light",
 	"type": "light",
 	"semanticHighlighting": true,
 	"semanticTokenColors": {

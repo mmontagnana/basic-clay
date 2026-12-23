@@ -1,15 +1,15 @@
 {
-	"name": "basic-theme",
-	"displayName": "Basic Theme",
-	"description": "A light and a dark theme that are easy on the eyes: Light 2026 and Dark 2026 recolored with the palettes of Anthropic and Claude.",
-	"version": "0.6.0",
+	"name": "basic-clay",
+	"displayName": "Basic Clay",
+	"description": "A light and a dark theme that are easy on the eyes: Light 2026 and Dark 2026 recolored in warm ivory, neutral grays and clay. Inspired by Claude, not affiliated with Anthropic.",
+	"version": "0.7.0",
 	"publisher": "mmontagnana",
 	"icon": "media/icon.png",
 	"private": true,
 	"license": "MIT",
 	"repository": {
 		"type": "git",
-		"url": "https://github.com/mmontagnana/basic-theme.git"
+		"url": "https://github.com/mmontagnana/basic-clay.git"
 	},
 	"scripts": {
 		"check": "node tools/check.js",
@@ -26,16 +26,16 @@
 	"contributes": {
 		"themes": [
 			{
-				"id": "Claude Light",
-				"label": "Claude Light",
+				"id": "Basic Clay Light",
+				"label": "Basic Clay Light",
 				"uiTheme": "vs",
-				"path": "./themes/claude-light.json"
+				"path": "./themes/basic-clay-light.json"
 			},
 			{
-				"id": "Claude Dark",
-				"label": "Claude Dark",
+				"id": "Basic Clay Dark",
+				"label": "Basic Clay Dark",
 				"uiTheme": "vs-dark",
-				"path": "./themes/claude-dark.json"
+				"path": "./themes/basic-clay-dark.json"
 			}
 		]
 	}

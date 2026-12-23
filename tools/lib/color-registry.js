@@ -16,7 +16,7 @@ const path = require("path");
 const { findVSCodeApp, readJson } = require("./vscode");
 
 const BUNDLES = ["vs/workbench/workbench.desktop.main.js", "vs/sessions/sessions.desktop.main.js"];
-// High contrast defaults (hcLight, hcDark) are ignored: there are no high contrast Claude themes.
+// High contrast defaults (hcLight, hcDark) are ignored: there are no high contrast Basic Clay themes.
 const TYPES = ["light", "dark"];
 // ColorTransformType in src/vs/platform/theme/common/colorUtils.ts, in enum order. The minified bundle keeps no
 // names: "themeColor" (1.149) is ours, for the value the theme sets, ignoring workbench.colorCustomizations.
