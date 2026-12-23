@@ -2,7 +2,7 @@
 	"name": "basic-clay",
 	"displayName": "Basic Clay",
 	"description": "A light and a dark theme that are easy on the eyes: warm ivory instead of pure white, neutral dark grays, a clay accent. Inspired by Claude, not affiliated with Anthropic.",
-	"version": "0.7.0",
+	"version": "0.7.1",
 	"publisher": "mmontagnana",
 	"icon": "media/icon.png",
 	"private": true,

@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.7.1
+
+- Basic Clay Light: in the classic UI, the line above the active tab and the one under the active panel title are clay `#c6613f`, as in Basic Clay Dark, instead of near black.
+
 ## 0.7.0
 
 - New name: the extension is now **Basic Clay** (`mmontagnana.basic-clay`), after the accent color its themes share, and the themes are **Basic Clay Light** and **Basic Clay Dark**, formerly Claude Light and Claude Dark. The colors are unchanged. VS Code sees it as a different extension: uninstall `mmontagnana.basic-theme`, and use the new names in the settings that select or customize the themes (`workbench.preferredLightColorTheme`, `workbench.preferredDarkColorTheme`, `workbench.colorTheme`, `[Claude Light]` blocks in `workbench.colorCustomizations`).
