@@ -5,7 +5,6 @@ const toHex = rgb => "#" + rgb.map(v => Math.round(Math.min(1, Math.max(0, v)) *
 
 const rgbOf = hex => hex.toLowerCase().slice(0, 7);
 const alphaOf = hex => (hex.length === 9 ? parseInt(hex.slice(7), 16) / 255 : 1);
-const alphaSuffix = hex => hex.toLowerCase().slice(7);
 
 function toHsl(hex) {
 	const [r, g, b] = channels(hex);
@@ -13,13 +12,6 @@ function toHsl(hex) {
 	let h = 0;
 	if (d) h = max === r ? ((g - b) / d) % 6 : max === g ? (b - r) / d + 2 : (r - g) / d + 4;
 	return { h: (h * 60 + 360) % 360, s: d === 0 ? 0 : (d / (1 - Math.abs(2 * l - 1))) * 100, l: l * 100 };
-}
-
-function fromHsl(h, s, l) {
-	s /= 100; l /= 100;
-	const k = n => (n + h / 30) % 12, a = s * Math.min(l, 1 - l);
-	const f = n => l - a * Math.max(-1, Math.min(k(n) - 3, Math.min(9 - k(n), 1)));
-	return toHex([f(0), f(8), f(4)]);
 }
 
 const linear = v => (v <= 0.03928 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4);
@@ -42,4 +34,4 @@ function contrast(foreground, background) {
 	return (a + 0.05) / (b + 0.05);
 }
 
-module.exports = { rgbOf, alphaOf, alphaSuffix, toHsl, fromHsl, luminance, blend, contrast };
+module.exports = { rgbOf, alphaOf, toHsl, luminance, blend, contrast };

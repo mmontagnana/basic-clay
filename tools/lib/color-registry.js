@@ -16,7 +16,8 @@ const path = require("path");
 const { findVSCodeApp, readJson } = require("./vscode");
 
 const BUNDLES = ["vs/workbench/workbench.desktop.main.js", "vs/sessions/sessions.desktop.main.js"];
-const TYPES = ["light", "dark", "hcLight", "hcDark"];
+// High contrast defaults (hcLight, hcDark) are ignored: there are no high contrast Claude themes.
+const TYPES = ["light", "dark"];
 // ColorTransformType in src/vs/platform/theme/common/colorUtils.ts, in enum order. The minified bundle keeps no
 // names: "themeColor" (1.149) is ours, for the value the theme sets, ignoring workbench.colorCustomizations.
 const OPS = ["darken", "lighten", "transparent", "opaque", "oneOf", "lessProminent", "ifDefinedThenElse", "mix", "opacity", "themeColor"];
@@ -127,7 +128,7 @@ function parseBundle(src) {
 
 const show = value => typeof value === "string" ? value : JSON.stringify(value);
 
-// One value per theme type: a plain value applies to all four.
+// One value per theme type: a plain value applies to both.
 const byType = value => Object.fromEntries(TYPES.map(type => [type, value && typeof value === "object" && TYPES.some(t => t in value) ? value[type] ?? null : value]));
 
 function loadColorRegistry(app = findVSCodeApp()) {
@@ -144,7 +145,7 @@ function loadColorRegistry(app = findVSCodeApp()) {
 		const manifest = path.join(extensions, name, "package.json");
 		if (!fs.existsSync(manifest)) continue;
 		for (const { id, defaults = {} } of readJson(manifest).contributes?.colors || []) {
-			const value = { light: defaults.light, dark: defaults.dark, hcLight: defaults.highContrastLight, hcDark: defaults.highContrast };
+			const value = { light: defaults.light, dark: defaults.dark };
 			colors[id] ??= Object.fromEntries(TYPES.map(type => [type, typeof value[type] === "string" ? asColor(value[type]) : null]));
 		}
 	}

@@ -1,8 +1,7 @@
 // Checks the themes for the mistakes that are easy to make by hand:
 //   - invalid JSON, or a manifest entry that does not match the theme file;
 //   - opaque values for color keys that VS Code requires to be transparent;
-//   - text and borders below a minimum contrast;
-//   - HC themes out of sync with their source theme (run `npm run build:hc`).
+//   - text, borders and syntax colors below a minimum contrast.
 //
 // Usage: node tools/check.js [--update-transparency-list]
 //   --update-transparency-list  re-extracts from the installed VS Code the color keys
@@ -11,7 +10,6 @@
 const fs = require("fs");
 const path = require("path");
 const { alphaOf, contrast } = require("./lib/color");
-const hc = require("./make-hc");
 const { findVSCodeApp } = require("./lib/vscode");
 
 const ROOT = path.join(__dirname, "..");
@@ -35,16 +33,6 @@ const CONTRAST_RULES = [
 	["widget.border", "editorWidget.background", 1.1],
 ];
 const MIN_SYNTAX_CONTRAST = 4;
-
-// High contrast themes leave most UI colors to VS Code's HC defaults: only these are checked.
-const HC_CONTRAST_RULES = [
-	["editor.foreground", "editor.background", 7],
-	["textLink.foreground", "editor.background", 7],
-	["contrastBorder", "editor.background", 3],
-	["focusBorder", "editor.background", 3],
-	["editor.selectionForeground", "editor.selectionBackground", 4.5],
-	["editor.findMatchForeground", "editor.findMatchBackground", 7],
-];
 
 function updateTransparencyList() {
 	const source = fs.readFileSync(path.join(findVSCodeApp(), "out", "vs", "workbench", "workbench.desktop.main.js"), "utf8");
@@ -75,7 +63,6 @@ function check() {
 		}
 		themes[file] = theme;
 		if (theme.name !== entry.label) fail(file, `name "${theme.name}" differs from the manifest label "${entry.label}"`);
-		const highContrast = entry.uiTheme.startsWith("hc-");
 		const expectedType = { vs: "light", "vs-dark": "dark" }[entry.uiTheme];
 		if (theme.type !== expectedType) fail(file, `type "${theme.type}" does not match uiTheme "${entry.uiTheme}"`);
 
@@ -86,24 +73,17 @@ function check() {
 		for (const key of needsTransparency) {
 			if (colors[key] && alphaOf(colors[key]) === 1) fail(file, `${key} must be transparent (VS Code: "it will obscure content"), found ${colors[key]}`);
 		}
-		for (const [fg, bg, min] of highContrast ? HC_CONTRAST_RULES : CONTRAST_RULES) {
+		for (const [fg, bg, min] of CONTRAST_RULES) {
 			if (!colors[fg] || !colors[bg]) { fail(file, `missing ${!colors[fg] ? fg : bg} (contrast rule)`); continue; }
 			const ratio = contrast(colors[fg], colors[bg]);
 			if (ratio < min) fail(file, `${fg} on ${bg}: contrast ${ratio.toFixed(2)} < ${min}`);
 		}
-		const minSyntax = highContrast ? hc.MIN_CONTRAST : MIN_SYNTAX_CONTRAST;
 		for (const rule of theme.tokenColors) {
 			const fg = rule.settings.foreground;
 			if (!fg) continue;
 			const ratio = contrast(fg, colors["editor.background"]);
-			if (ratio < minSyntax) fail(file, `syntax ${[].concat(rule.scope).join(", ")}: contrast ${ratio.toFixed(2)} < ${minSyntax}`);
+			if (ratio < MIN_SYNTAX_CONTRAST) fail(file, `syntax ${[].concat(rule.scope).join(", ")}: contrast ${ratio.toFixed(2)} < ${MIN_SYNTAX_CONTRAST}`);
 		}
-	}
-
-	for (const [from, to, spec] of hc.PAIRS) {
-		if (!themes[from] || !themes[to]) continue;
-		const expected = hc.serialize(hc.generate(themes[from], spec));
-		if (fs.readFileSync(path.join(ROOT, "themes", to), "utf8") !== expected) fail(to, `out of sync with ${from}: run "npm run build:hc"`);
 	}
 
 	if (errors.length) {

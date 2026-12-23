@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.6.0
+
+- Back to one light/dark pair, **Claude Light** and **Claude Dark**, both unchanged. **Gemini Light**, **Gemini Dark**, **Claude HC Dark** and **Claude HC Light** are gone; they remain in the `v0.5.5` tag. If your settings name one of them (`workbench.colorTheme` and the `workbench.preferred*ColorTheme` settings), pick another theme.
+- The maintenance tools no longer cover high contrast: `npm run build:hc` is gone, and `npm run check`, `npm run audit` and `npm run diff-defaults` look only at the light and dark themes.
+
 ## 0.5.5
 
 - Follows VS Code 1.151, which fills the current find match in high contrast themes (`editor.findMatchBackground`) with the focus color at 60% and white or black text: in Claude HC Dark that gave white text on dark yellow at 3.5:1. The current match is now yellow `#ccb700` with black text in Claude HC Dark (10.3:1) and light clay `#c79282` with black text in Claude HC Light (7.9:1); the other matches keep VS Code's lighter fill.

@@ -1,5 +1,5 @@
-// Tracks, across VS Code releases, the built-in themes the Claude themes are based on: Light/Dark 2026
-// and the two high contrast themes.
+// Tracks, across VS Code releases, the built-in themes the Claude themes are based on:
+// Light/Dark 2026.
 //
 // tools/default-themes.json is a snapshot of those themes (include chain resolved), taken from a given
 // VS Code version. The script compares the installed VS Code with it and lists the UI colors, token rules
@@ -27,8 +27,6 @@ const SNAPSHOT = path.join(__dirname, "default-themes.json");
 const PAIRS = [
 	["Light 2026", "claude-light.json"],
 	["Dark 2026", "claude-dark.json"],
-	["Default High Contrast Light", "claude-hc-light.json"],
-	["Default High Contrast", "claude-hc-dark.json"],
 ];
 
 const lower = value => typeof value === "string" ? value.toLowerCase()
@@ -91,8 +89,7 @@ function main() {
 				lines.push(`  ${sign} ${section} ${key || "(no scope)"}: ${change}   (${file}: ${show(claude[section][key])})`);
 			}
 		}
-		// The high contrast themes leave the UI colors to VS Code's HC defaults on purpose.
-		const absent = id.startsWith("Default High Contrast") ? [] : Object.keys(after.colors).filter(key => !(key in claude.colors));
+		const absent = Object.keys(after.colors).filter(key => !(key in claude.colors));
 		changes += lines.length;
 		missing += absent.length;
 		console.log(`${id}: ${lines.length} change(s)` + (absent.length ? `, ${absent.length} color(s) not set in ${file}` : ""));
@@ -104,7 +101,7 @@ function main() {
 	missing += registry.missing;
 
 	if (changes) console.error(`\n${changes} change(s) in the built-in themes or the color registry: bring over to the Claude themes what applies, then run with --update.`);
-	if (missing) console.error(`\n${missing} color(s) set by Light/Dark 2026, or with a fixed default, but not by Claude Light/Dark: add them (then npm run build:hc).`);
+	if (missing) console.error(`\n${missing} color(s) set by Light/Dark 2026, or with a fixed default, but not by Claude Light/Dark: add them.`);
 	if (changes || missing) process.exit(1);
 }
 

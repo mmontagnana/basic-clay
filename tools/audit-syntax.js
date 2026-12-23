@@ -1,5 +1,5 @@
-// Compares the syntax colors of the Claude themes with VS Code's Light/Dark 2026 and its two
-// high contrast themes, token by token.
+// Compares the syntax colors of the Claude themes with VS Code's Light/Dark 2026,
+// token by token.
 //
 // It tokenizes the files in tools/audit-samples/ with VS Code's own TextMate engine and grammars
 // (vscode-textmate + vscode-oniguruma, extracted from the installed app, see lib/vscode.js) and reports the tokens
@@ -35,23 +35,11 @@ const ACCEPTED = [
 	"entity.other.document", // YAML --- / ...
 	"support.variable.automatic.powershell", // $_
 	"variable.other.member.powershell", // .Length
-	// The high contrast themes (based on Dark+/Light+) color every variable:
-	"variable.other.readwrite", // TS imports, PowerShell $name
-	"variable.other.object", // console, Math, process.env
-	"variable.other.property", // TS ${this.name} in a template string
-	"variable.other.assignment", // shell NAME=
-	"variable.other.for", // shell for f in
-	"variable.other.makefile", // CC :=
-	// ...and give Markdown bold/italic a color: the Claude themes keep the style, not the color.
-	"markup.bold",
-	"markup.italic",
 ];
 
 const PAIRS = [
 	["claude-light.json", "Light 2026"],
 	["claude-dark.json", "Dark 2026"],
-	["claude-hc-light.json", "Default High Contrast Light"],
-	["claude-hc-dark.json", "Default High Contrast"],
 ];
 
 // --- minimal asar reader (the format is a JSON header followed by the file contents) ---
@@ -95,8 +83,6 @@ function loadEngine() {
 const REGISTRY_EDITOR_COLORS = {
 	vs: { "editor.foreground": "#333333", "editor.background": "#ffffff" },
 	"vs-dark": { "editor.foreground": "#bbbbbb", "editor.background": "#1e1e1e" },
-	"hc-black": { "editor.foreground": "#ffffff", "editor.background": "#000000" },
-	"hc-light": { "editor.foreground": "#292929", "editor.background": "#ffffff" },
 };
 
 // Built-in theme by id, with the editor colors it leaves to the registry filled in.

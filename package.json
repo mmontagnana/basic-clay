@@ -1,8 +1,8 @@
 {
 	"name": "basic-theme",
 	"displayName": "Basic Theme",
-	"description": "Light 2026 and Dark 2026 recolored with the palettes of Anthropic, Claude and Gemini, plus high contrast Claude variants.",
-	"version": "0.5.5",
+	"description": "A light and a dark theme that are easy on the eyes: Light 2026 and Dark 2026 recolored with the palettes of Anthropic and Claude.",
+	"version": "0.6.0",
 	"publisher": "mmontagnana",
 	"icon": "media/icon.png",
 	"private": true,
@@ -12,7 +12,6 @@
 		"url": "https://github.com/mmontagnana/basic-theme.git"
 	},
 	"scripts": {
-		"build:hc": "node tools/make-hc.js",
 		"check": "node tools/check.js",
 		"audit": "node tools/audit-syntax.js",
 		"diff-defaults": "node tools/diff-defaults.js",
@@ -37,30 +36,6 @@
 				"label": "Claude Dark",
 				"uiTheme": "vs-dark",
 				"path": "./themes/claude-dark.json"
-			},
-			{
-				"id": "Gemini Light",
-				"label": "Gemini Light",
-				"uiTheme": "vs",
-				"path": "./themes/gemini-light.json"
-			},
-			{
-				"id": "Gemini Dark",
-				"label": "Gemini Dark",
-				"uiTheme": "vs-dark",
-				"path": "./themes/gemini-dark.json"
-			},
-			{
-				"id": "Claude HC Dark",
-				"label": "Claude HC Dark",
-				"uiTheme": "hc-black",
-				"path": "./themes/claude-hc-dark.json"
-			},
-			{
-				"id": "Claude HC Light",
-				"label": "Claude HC Light",
-				"uiTheme": "hc-light",
-				"path": "./themes/claude-hc-light.json"
 			}
 		]
 	}
