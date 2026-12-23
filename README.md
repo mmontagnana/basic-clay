@@ -38,7 +38,11 @@ To follow the system, light by day and dark by night, add this to your
 ## What they color
 
 - **The whole window**: editor, side bars, tabs, terminal, diffs, notebooks,
-  chat and the Agents window, in both the modern and the classic layout.
+  chat and the Agents window.
+- **Modern UI and classic UI**: whichever you prefer, or VS Code gives you.
+  The rounded cards and tabs of the modern UI have colors of their own, and the
+  classic layout keeps its borders and its tabs. The pictures above show the
+  modern UI.
 - **Code** in vivid colors on a quiet background, with rules of their own for
   Markdown, CSS, SQL, shell scripts, `.env` and INI files, diffs and logs.
 - **Contrast** is checked at every version: at least 7:1 for the editor's
@@ -49,7 +53,7 @@ in those from one release to the next.
 
 ## Without borders
 
-The modern layout draws a thin border around the activity bar, the side bars,
+The modern UI draws a thin border around the activity bar, the side bars,
 the editor and the panel. To remove it, add this to your `settings.json`:
 
 ```json
@@ -61,7 +65,7 @@ the editor and the panel. To remove it, add this to your `settings.json`:
 }
 ```
 
-In the classic layout the colors are `activityBar.border` and `sideBar.border`.
+In the classic UI the colors are `activityBar.border` and `sideBar.border`.
 [CONTRIBUTING](CONTRIBUTING.md#borders) says how to remove only some of them.
 
 ## Feedback
