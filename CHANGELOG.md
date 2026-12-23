@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.7.4
+
+- Basic Clay Light: lighter scroll bars and minimap slider, which were a heavy dark gray, above all in diffs. They get darker under the mouse and while dragging.
+- Basic Clay Light: buttons turn clearly darker under the mouse (`#a14a2f`), as in Basic Clay Dark.
+
 ## 0.7.3
 
 - Basic Clay Dark: buttons turn clearly darker under the mouse (`#a14a2f`). The `#b4583a` of 0.7.2 was too close to their usual color to notice.
