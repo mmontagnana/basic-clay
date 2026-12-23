@@ -1,7 +1,7 @@
 {
 	"name": "basic-clay",
 	"displayName": "Basic Clay",
-	"description": "A light and a dark theme that are easy on the eyes: Light 2026 and Dark 2026 recolored in warm ivory, neutral grays and clay. Inspired by Claude, not affiliated with Anthropic.",
+	"description": "A light and a dark theme that are easy on the eyes: warm ivory instead of pure white, neutral dark grays, a clay accent. Inspired by Claude, not affiliated with Anthropic.",
 	"version": "0.7.0",
 	"publisher": "mmontagnana",
 	"icon": "media/icon.png",
@@ -10,6 +10,10 @@
 	"repository": {
 		"type": "git",
 		"url": "https://github.com/mmontagnana/basic-clay.git"
+	},
+	"homepage": "https://github.com/mmontagnana/basic-clay#readme",
+	"bugs": {
+		"url": "https://github.com/mmontagnana/basic-clay/issues"
 	},
 	"scripts": {
 		"check": "node tools/check.js",
@@ -22,6 +26,19 @@
 	},
 	"categories": [
 		"Themes"
+	],
+	"keywords": [
+		"theme",
+		"color-theme",
+		"light theme",
+		"dark theme",
+		"warm",
+		"ivory",
+		"cream",
+		"clay",
+		"low glare",
+		"eye comfort",
+		"claude"
 	],
 	"contributes": {
 		"themes": [

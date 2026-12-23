@@ -1,156 +1,71 @@
 # Basic Clay
 
-A light and a dark VS Code color theme that are easy on the eyes, without the pure white editor of the default light themes. They are built from the default **Light 2026** and **Dark 2026** themes and recolored with the palettes of **Anthropic** and the **Claude** app (claude.ai / Claude Desktop):
+A light and a dark theme for VS Code, made to be easy on the eyes and to go
+together: switch from one to the other and everything stays where it was, clay
+accent included.
 
-- **Basic Clay Light** uses the warm gray scale of anthropic.com (`--color-gray-*`): an ivory editor (`#faf9f5`, the site's base color), a darker ivory side bar and white inputs and menus.
-- **Basic Clay Dark** uses the current claude.ai palette: neutral dark grays, with the side bar a shade lighter than the editor, as in claude.ai.
+- **Basic Clay Light** has an ivory editor and a slightly darker side bar, for
+  those who find the pure white of most light themes too harsh. White is left
+  to menus and input boxes.
+- **Basic Clay Dark** has neutral dark grays, neither black nor blue, and a
+  yellow cursor that is easy to find.
 
-Inspired by Claude, not affiliated with or endorsed by Anthropic.
+<p>
+<img src="images/code-light.png" width="49%" alt="Basic Clay Light: a TypeScript file on an ivory editor, with the Explorer on the left and test results in the terminal">
+<img src="images/code-dark.png" width="49%" alt="Basic Clay Dark: the same window, on neutral dark grays">
+</p>
+<p>
+<img src="images/languages-light.png" width="49%" alt="Basic Clay Light: a Python file and a Markdown file side by side">
+<img src="images/languages-dark.png" width="49%" alt="Basic Clay Dark: the same Python and Markdown files">
+</p>
 
-Up to 0.6.0 the extension was called Basic Theme, and its themes were named after Claude. Versions up to 0.5.5 also had two Gemini themes and two high contrast Claude themes: they are in the `v0.5.5` tag.
+Inspired by the look of Claude. Not affiliated with, or endorsed by, Anthropic.
 
-## Colors
+## Using the themes
 
-**Basic Clay Light** and **Basic Clay Dark** share the clay accent (`#c6613f` / `#d97757`), also used for the active line number (and for the cursor in Basic Clay Light; Basic Clay Dark uses a warm yellow `#ffe500` cursor, the one hue the syntax colors never use), and the `claude-chat-light` / `claude-chat-dark` syntax themes that claude.ai uses for code blocks, plus extra rules for Markdown, diffs, log files, `.env` keys, CSS values and variables, INI sections, SQL names and constants.
+Run `Preferences: Color Theme` from the Command Palette and choose
+**Basic Clay Light** or **Basic Clay Dark**.
 
-| Surface | Basic Clay Light | Basic Clay Dark |
-| --- | --- | --- |
-| Editor | `#faf9f5` | `#191919` |
-| Side bar, title bar, status bar, panels | `#f0eee6` | `#1f1f1f` |
-| Menus, inputs, floating widgets | `#ffffff` | `#303030` |
-| Text | `#141413` | `#e0e0e0` |
-| Secondary text | `#73726c` | `#959595` |
+To follow the system, light by day and dark by night, add this to your
+`settings.json`:
 
-### About the syntax colors
+```json
+"window.autoDetectColorScheme": true,
+"workbench.preferredLightColorTheme": "Basic Clay Light",
+"workbench.preferredDarkColorTheme": "Basic Clay Dark"
+```
 
-The syntax colors come straight from claude.ai: text and comments are blue-gray and the accents are vivid. Comparing the hues, `claude-chat-dark` looks like a more saturated take on **Atom One Dark** (this is an inference from the colors, not something Anthropic states):
+## What they color
 
-| Role | claude-chat-dark | Atom One Dark |
-| --- | --- | --- |
-| Text, comments | `#eaecf0`, `#818898` (hue 220°) | `#abb2bf`, `#5c6370` (hue 219°) |
-| Strings | `#9be963` (95°) | `#98c379` (95°) |
-| Tags, properties | `#f47b85` (355°) | `#e06c75` (355°) |
-| Functions | `#70b8ff` (210°) | `#61afef` (207°) |
-| Orange | `#fbad60` (30°) | `#d19a66` (29°) |
-| Keywords | `#cc7bf4` (280°) | `#c678dd` (286°) |
+- **The whole window**: editor, side bars, tabs, terminal, diffs, notebooks,
+  chat and the Agents window, in both the modern and the classic layout.
+- **Code** in vivid colors on a quiet background, with rules of their own for
+  Markdown, CSS, SQL, shell scripts, `.env` and INI files, diffs and logs.
+- **Contrast** is checked at every version: at least 7:1 for the editor's
+  text, 4:1 for every syntax color, comments included.
 
-Two roles differ: numbers are cyan instead of orange, and types/classes are orange instead of yellow (there is no yellow in the Claude palette). claude.ai also ships the highlight.js *Atom One Dark* stylesheet elsewhere in its UI.
+They start from VS Code's own Light 2026 and Dark 2026, and follow what changes
+in those from one release to the next.
 
-`claude-chat-light` is **not** based on Atom One Light (keywords 280° vs 301°, tags 355° vs 5°, orange 25° vs 41°): it uses the same hues as the dark scheme, darkened (lightness 25-38%) and fully saturated, which is why it looks brighter than One Light.
+## Without borders
 
-### Removing the side bar and activity bar borders
+The modern layout draws a thin border around the activity bar, the side bars,
+the editor and the panel. To remove it, add this to your `settings.json`:
 
-Users who prefer no borders can remove them in their own `settings.json`, without touching the themes. The keys depend on the layout. In the **modern UI** layout (VS Code 1.147), where the activity bar, the side bars, the editor and the panel are rounded cards, they are:
-
-| Border | Key | Falls back to |
-| --- | --- | --- |
-| Activity bar | `modernActivityBar.border` | `surface.border` |
-| Primary and secondary side bar | none of its own | `surface.border` |
-| Editor | `editor.border` | `surface.border` |
-| Panel | `modernPanel.border` | `surface.border` |
-
-The side bars have no key of their own, so removing their border means making `surface.border` transparent, which removes the editor and panel borders too. To keep those, set them back to the theme's `surface.border` (`#dedcd1` in Basic Clay Light, `#373737` in Basic Clay Dark):
-
-```jsonc
+```json
 "workbench.colorCustomizations": {
-    "[Basic Clay Light]": {
-        "modernActivityBar.border": "#00000000",
+    "[Basic Clay Light][Basic Clay Dark]": {
         "surface.border": "#00000000",
-        "editor.border": "#dedcd1",
-        "modernPanel.border": "#dedcd1"
+        "modernActivityBar.border": "#00000000"
     }
 }
 ```
 
-In the **classic** layout, where the parts touch each other, `activityBar.border` and `sideBar.border` are enough (the secondary side bar uses `sideBar.border` as well):
+In the classic layout the colors are `activityBar.border` and `sideBar.border`.
+[CONTRIBUTING](CONTRIBUTING.md#borders) says how to remove only some of them.
 
-```jsonc
-"workbench.colorCustomizations": {
-    "[Basic Clay Light]": {
-        "activityBar.border": "#00000000",
-        "sideBar.border": "#00000000"
-    }
-}
-```
+## Feedback
 
-In both layouts the activity bar has the same background as the side bar, so without the border the two merge into one block; the side bar still stands apart from the editor, whose background is different.
-
-## Structure
-
-- `themes/basic-clay-{light,dark}.json`: the themes. Keys that are not listed fall back to the VS Code defaults, which are often derived from the colors that are set. Thanks to the `$schema` at the top of each file, VS Code autocompletes and documents every available color key while you edit.
-- `package.json`: the extension manifest.
-- `media/icon.svg`: source of the extension icon; `media/icon.png` (128×128) is what the manifest uses.
-- `tools/`: maintenance scripts (Node.js, no dependencies), excluded from the packaged extension.
-
-## Editing the themes
-
-Edit **Basic Clay Light** and **Basic Clay Dark** directly, then check them:
-
-```sh
-npm run check
-```
-
-`npm run check` fails when:
-
-- a theme is not valid JSON, or does not match its entry in `package.json`;
-- a color that VS Code requires to be transparent is opaque (the "This color must be transparent or it will obscure content" warning);
-- text, borders or syntax colors fall below a minimum contrast ratio.
-
-To compare the syntax colors with VS Code's Light/Dark 2026, token by token:
-
-```sh
-npm run audit      # node tools/audit-syntax.js [--all]
-```
-
-It tokenizes the files in `tools/audit-samples/` with VS Code's own TextMate engine and grammars (extracted from the installed app) and lists the tokens that the default themes color but the Basic Clay themes leave as plain text. Cases left uncolored on purpose are listed in `ACCEPTED` in the script; anything else makes it fail. Run it after VS Code updates, or add a sample file to cover a new language.
-
-To see what a VS Code release changed in the built-in themes the Basic Clay themes are based on:
-
-```sh
-npm run diff-defaults   # node tools/diff-defaults.js [--update]
-```
-
-It compares Light/Dark 2026 of the installed VS Code with the snapshot in `tools/default-themes.json`, and lists the UI colors, token rules and semantic token colors that were added, removed or changed, each next to the value in the Basic Clay theme. It also lists the UI colors that Light/Dark 2026 set and Basic Clay Light/Dark do not, which VS Code would fill with its own defaults.
-
-The snapshot also holds VS Code's color registry: the light and dark default of every color VS Code registers, read from the installed app (`tools/lib/color-registry.js`). A color no theme sets gets this default, which is how a new color shows up in the Basic Clay themes. The script lists the registered colors that were added, removed or whose defaults changed, and marks with ✗ those whose light or dark default is a fixed color (not derived from another color) that the Basic Clay theme does not set. Changes in VS Code's CSS, such as the minimap opacity fixed in 1.146, remain out of reach: check the release notes.
-
-Bring over what applies to Basic Clay Light/Dark, then run `npm run diff-defaults -- --update` to move the snapshot to the new version.
-
-The list of colors that must be transparent is in `tools/needs-transparency.json`. After a VS Code update, refresh it from the installed app with `node tools/check.js --update-transparency-list`.
-
-The tools work on macOS, Windows and Linux. The ones that read VS Code's internals (`npm run audit`, `npm run diff-defaults` and `--update-transparency-list`) look for VS Code in the standard install locations, then through the `code` command on the PATH; if yours is elsewhere, set `VSCODE_APP` to its `resources/app` folder (and `VSCODE_EXTENSIONS` for a non-standard extensions folder).
-
-Theme files must keep the `.json` extension: VS Code parses any other extension (including `.jsonc`) as a TextMate XML theme. Comments and trailing commas are allowed anyway.
-
-## After a VS Code update
-
-The tools read the installed VS Code, so update VS Code first, then:
-
-```sh
-npm run diff-defaults                            # 1. what the release changed in the built-in themes and color defaults
-npm run audit                                    # 2. syntax colors, token by token
-node tools/check.js --update-transparency-list   # 3. colors that must be transparent
-git diff tools/needs-transparency.json           #    any change here comes from the release
-```
-
-Bring over to Basic Clay Light/Dark what applies, then:
-
-```sh
-npm run check                        # also checks against the refreshed transparency list
-npm run diff-defaults -- --update    # moves the snapshot to the new VS Code version
-```
-
-Finally bump `version` in `package.json`, add a `CHANGELOG.md` entry and build the package (see *Installing*).
-
-## Trying out changes
-
-Press <kbd>F5</kbd> (launch configuration *Run theme*): an *Extension Development Host* window opens with the extension loaded. There, run *Preferences: Color Theme* and pick *Basic Clay Light* or *Basic Clay Dark*. Changes to the theme files show up as soon as you save; after editing `package.json`, restart the debug session (<kbd>⇧⌘F5</kbd>).
-
-## Installing
-
-```sh
-npm run package   # runs the checks, then builds the .vsix
-code --install-extension basic-clay-$(node -p "require('./package.json').version").vsix
-```
-
-After each change, bump `version` in `package.json`, run both commands again and reload the window (*Developer: Reload Window*).
+Something hard to read, or left without a color? Open an
+[issue](https://github.com/mmontagnana/basic-clay/issues), with a screenshot if
+you can. What changed in each version is in the [changelog](CHANGELOG.md).

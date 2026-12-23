@@ -4,3 +4,5 @@
 check-*.json
 tools/**
 media/*.svg
+images/**
+CONTRIBUTING.md

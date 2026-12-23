@@ -1,0 +1,14 @@
+:root {
+	--accent: #c6613f;
+	--gap: 1.5rem;
+}
+
+.product {
+	display: grid;
+	gap: var(--gap);
+	border: 1px solid rgb(0 0 0 / 10%);
+}
+
+.product:hover > .price {
+	color: var(--accent);
+}
