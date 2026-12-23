@@ -6,3 +6,6 @@ tools/**
 media/*.svg
 images/**
 CONTRIBUTING.md
+.github/**
+package-lock.json
+node_modules/**

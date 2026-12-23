@@ -156,8 +156,22 @@ The README is the Marketplace page: written for users, nothing about the interna
 ## Building and installing
 
 ```sh
+npm ci            # once: installs vsce, the packaging tool
 npm run package   # runs the checks, then builds the .vsix
 code --install-extension basic-clay-$(node -p "require('./package.json').version").vsix
 ```
 
 Bump `version` in `package.json` and add a `CHANGELOG.md` entry for any change a user would notice, not for documentation. Then run both commands again and reload the window (*Developer: Reload Window*).
+
+## Publishing a version
+
+GitHub Actions does it, from a tag, as for Basic Print:
+
+1. The version's commit is on `main`, with its CHANGELOG entry, and the *Test* run on it is green.
+2. Tag it and push the tag: `git tag -a v<version> -m "Basic Clay <version>"`, `git push origin v<version>`.
+3. The *Publish* run (`.github/workflows/publish.yml`) checks that the tag is `package.json`'s version and on `main`, runs the checks and makes the package. Then it waits: **Review deployments > Approve**, on the run's page.
+4. Once approved it publishes the package, waits until the Marketplace has verified it (`tools/publish.js`), then creates the GitHub Release, its notes the CHANGELOG entry (`tools/release-notes.js`), the package attached.
+
+No token is stored: the Marketplace trusts this repo, that workflow file and its environment, `marketplace`, by a policy under *Trusted Publishing* on the [publisher's page](https://marketplace.visualstudio.com/manage/publishers/mmontagnana). The environment, in the repo's settings, holds the approval, and takes `v*` tags only. A run that failed can be run again: a version already published is passed over.
+
+By hand, if need be: `npm run package`, and upload the `.vsix` on the publisher's page. Never *Remove* the extension there: its name could not be used again, even by this publisher.

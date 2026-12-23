@@ -19,7 +19,7 @@
 		"check": "node tools/check.js",
 		"audit": "node tools/audit-syntax.js",
 		"diff-defaults": "node tools/diff-defaults.js",
-		"package": "npm run check && npx @vscode/vsce package"
+		"package": "npm run check && vsce package"
 	},
 	"engines": {
 		"vscode": "^1.100.0"
@@ -55,5 +55,8 @@
 				"path": "./themes/basic-clay-dark.json"
 			}
 		]
+	},
+	"devDependencies": {
+		"@vscode/vsce": "^4.1.1"
 	}
 }
