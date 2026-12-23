@@ -22,7 +22,7 @@
 		"package": "npm run check && vsce package"
 	},
 	"engines": {
-		"vscode": "^1.100.0"
+		"vscode": "^1.141.0"
 	},
 	"categories": [
 		"Themes"

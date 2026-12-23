@@ -153,6 +153,10 @@ remakes `images/`: it opens the demo project in `tools/readme/workspace/` in a V
 
 The README is the Marketplace page: written for users, nothing about the internals. Its column there is narrower than GitHub's, so tables keep to two columns. `vsce` turns the relative links and pictures into links to the repo on GitHub, which must be public for them to work.
 
+## The oldest VS Code supported
+
+`engines.vscode` asks for 1.141, the oldest tried, as in Basic Print: on 2026-12-23 both themes looked right in 1.141.0, which only lacks a few colors added later (confetti, the Agents window's banner and needs-input marker) and ignores them. To try another version, unpack it in a temporary folder and run `tools/readme/screenshots.py` with `VSCODE_APP` set to its `Contents/Resources/app`; then restore `images/`, which the script overwrites.
+
 ## Building and installing
 
 ```sh
