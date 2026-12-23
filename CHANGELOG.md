@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.7.3
+
+- Basic Clay Dark: buttons turn clearly darker under the mouse (`#a14a2f`). The `#b4583a` of 0.7.2 was too close to their usual color to notice.
+
 ## 0.7.2
 
 Easier to read:
