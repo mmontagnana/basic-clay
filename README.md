@@ -50,7 +50,8 @@ To follow the system, light by day and dark by night, add this to your
   added and removed lines of a diff.
 
 They start from VS Code's own Light 2026 and Dark 2026, and follow what changes
-in those from one release to the next.
+in those from one release to the next. The [SPEC](SPEC.md) says where the
+colors come from, and why each was chosen.
 
 ## Without borders
 
@@ -67,7 +68,7 @@ the editor and the panel. To remove it, add this to your `settings.json`:
 ```
 
 In the classic UI the colors are `activityBar.border` and `sideBar.border`.
-[CONTRIBUTING](CONTRIBUTING.md#borders) says how to remove only some of them.
+[SPEC](SPEC.md#borders) says how to remove only some of them.
 
 ## Feedback
 

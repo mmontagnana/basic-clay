@@ -1,75 +1,6 @@
 # Working on Basic Clay
 
-Up to 0.6.0 the extension was called Basic Theme, and its themes were named after Claude. Versions up to 0.5.5 also had two Gemini themes and two high contrast themes: they are in the `v0.5.5` tag.
-
-## Where the colors come from
-
-- **Basic Clay Light** uses the warm gray scale of anthropic.com (`--color-gray-*`): an ivory editor (`#faf9f5`, the site's base color), a darker ivory side bar and white inputs and menus.
-- **Basic Clay Dark** uses the current claude.ai palette: neutral dark grays, with the side bar a shade lighter than the editor, as in claude.ai.
-
-**Basic Clay Light** and **Basic Clay Dark** share the clay accent (`#c6613f` / `#d97757`), also used for the active line number (and for the cursor in Basic Clay Light; Basic Clay Dark uses a warm yellow `#ffe500` cursor, the one hue the syntax colors never use), and the `claude-chat-light` / `claude-chat-dark` syntax themes that claude.ai uses for code blocks, plus extra rules for Markdown, diffs, log files, `.env` keys, CSS values and variables, INI sections, SQL names and constants.
-
-| Surface | Basic Clay Light | Basic Clay Dark |
-| --- | --- | --- |
-| Editor | `#faf9f5` | `#191919` |
-| Side bar, title bar, status bar, panels | `#f0eee6` | `#1f1f1f` |
-| Menus, inputs, floating widgets | `#ffffff` | `#303030` |
-| Text | `#141413` | `#e0e0e0` |
-| Secondary text | `#73726c` | `#959595` |
-
-### The syntax colors
-
-The syntax colors come straight from claude.ai: text and comments are blue-gray and the accents are vivid. Comparing the hues, `claude-chat-dark` looks like a more saturated take on **Atom One Dark** (this is an inference from the colors, not something Anthropic states):
-
-| Role | claude-chat-dark | Atom One Dark |
-| --- | --- | --- |
-| Text, comments | `#eaecf0`, `#818898` (hue 220°) | `#abb2bf`, `#5c6370` (hue 219°) |
-| Strings | `#9be963` (95°) | `#98c379` (95°) |
-| Tags, properties | `#f47b85` (355°) | `#e06c75` (355°) |
-| Functions | `#70b8ff` (210°) | `#61afef` (207°) |
-| Orange | `#fbad60` (30°) | `#d19a66` (29°) |
-| Keywords | `#cc7bf4` (280°) | `#c678dd` (286°) |
-
-Two roles differ: numbers are cyan instead of orange, and types/classes are orange instead of yellow (there is no yellow in the Claude palette). claude.ai also ships the highlight.js *Atom One Dark* stylesheet elsewhere in its UI.
-
-`claude-chat-light` is **not** based on Atom One Light (keywords 280° vs 301°, tags 355° vs 5°, orange 25° vs 41°): it uses the same hues as the dark scheme, darkened (lightness 25-38%) and fully saturated, which is why it looks brighter than One Light.
-
-### Borders
-
-Users who prefer no borders can remove them in their own `settings.json`, without touching the themes. The keys depend on the layout. In the **modern UI** layout (VS Code 1.147), where the activity bar, the side bars, the editor and the panel are rounded cards, they are:
-
-| Border | Key | Falls back to |
-| --- | --- | --- |
-| Activity bar | `modernActivityBar.border` | `surface.border` |
-| Primary and secondary side bar | none of its own | `surface.border` |
-| Editor | `editor.border` | `surface.border` |
-| Panel | `modernPanel.border` | `surface.border` |
-
-The side bars have no key of their own, so removing their border means making `surface.border` transparent, which removes the editor and panel borders too. To keep those, set them back to the theme's `surface.border` (`#dedcd1` in Basic Clay Light, `#373737` in Basic Clay Dark):
-
-```jsonc
-"workbench.colorCustomizations": {
-    "[Basic Clay Light]": {
-        "modernActivityBar.border": "#00000000",
-        "surface.border": "#00000000",
-        "editor.border": "#dedcd1",
-        "modernPanel.border": "#dedcd1"
-    }
-}
-```
-
-In the **classic** layout, where the parts touch each other, `activityBar.border` and `sideBar.border` are enough (the secondary side bar uses `sideBar.border` as well):
-
-```jsonc
-"workbench.colorCustomizations": {
-    "[Basic Clay Light]": {
-        "activityBar.border": "#00000000",
-        "sideBar.border": "#00000000"
-    }
-}
-```
-
-In both layouts the activity bar has the same background as the side bar, so without the border the two merge into one block; the side bar still stands apart from the editor, whose background is different.
+[SPEC.md](SPEC.md) says what the themes are made of and why: read it before changing a color, and keep it true afterwards.
 
 ## Structure
 
@@ -132,7 +63,7 @@ node tools/check.js --update-transparency-list   # 3. colors that must be transp
 git diff tools/needs-transparency.json           #    any change here comes from the release
 ```
 
-Bring over to Basic Clay Light/Dark what applies, then:
+Bring over to Basic Clay Light/Dark what applies, but for what [SPEC.md](SPEC.md#where-the-themes-leave-light-and-dark-2026) leaves different on purpose, then:
 
 ```sh
 npm run check                        # also checks against the refreshed transparency list
