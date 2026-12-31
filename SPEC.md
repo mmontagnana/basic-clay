@@ -99,7 +99,8 @@ Keep these when following a release of VS Code:
 - **Scroll bar and minimap slider** in Light have an opacity of 40%, 55% under the mouse and 70% while dragging, instead of 75% and more: in a diff, where the bar is wide, it was a dark block.
 - **Diff lines** in Light have a faint tint of the theme's own green and red. Light 2026 sets none, and VS Code's defaults, an olive and a strong red, made the code hard to read.
 - **Tab dividers** (`tab.divider`) are visible in Dark too, where Dark 2026 does not set them.
-- **Colors with a fixed default**, such as the confetti or the Agents window's banner, are set to colors of the palette: a color a theme does not set gets VS Code's default, which may ignore the theme. `npm run diff-defaults` finds the new ones.
+- **The confetti** have the syntax colors of Basic Clay Dark in both themes, with the yellow of the cursor instead of the teal in Dark. They are not text: the syntax colors of Light, darkened to be read, looked heavy.
+- **Colors with a fixed default**, such as the Agents window's banner, are set to colors of the palette: a color a theme does not set gets VS Code's default, which may ignore the theme. `npm run diff-defaults` finds the new ones.
 
 ## Borders
 
